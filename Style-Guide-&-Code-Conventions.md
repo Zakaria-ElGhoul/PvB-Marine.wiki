@@ -4,8 +4,6 @@
 
 Heavily inspired by the [Airbnb Javascript Style Guide](https://github.com/airbnb/javascript).
 
-## Repo Notice
-
 ## Important Terminology
 
 <a name="terms-level-map"></a>
