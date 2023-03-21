@@ -1,151 +1,496 @@
-# Unity Style Guide
+# Unreal Engine 4 / 5 Style Guide & Code Conventions
 
-This article contains ideas for setting up a projects structure and a naming convention for scripts and assets in Unity.
+*A mostly reasonable approach to a Style Guide & Code Conventions in Unreal Engine 4 / 5*
+
+Heavily inspired by the [Airbnb Javascript Style Guide](https://github.com/airbnb/javascript).
+
+[![Analytics](https://ga-beacon.appspot.com/UA-80567399-1/repo?useReferrer)](#)
+
+## Repo Notice
+
+## Important Terminology
+
+<a name="terms-level-map"></a>
+##### Levels/Maps
+
+The word 'map' generally refers to what the average person calls a 'level' and may be used interchangeably. See this term's history [here](https://en.wikipedia.org/wiki/Level_(video_gaming)).
+
+##### Identifiers
+An `Identifier` is anything that resembles or serves as a "name". For example, the name of an asset, or the name of a material later, or a blueprint property, a variable, or a folder name, or for a data table row name, etc...
+
+<a name="terms-cases"></a>
+##### Cases
+
+There are a few different ways you can `CaseWordsWhenNaming`. Here are some common casing types:
+
+> ###### PascalCase
+>
+> Capitalize every word and remove all spaces, e.g. `DesertEagle`, `StyleGuide`, `ASeriesOfWords`.
+> 
+> ###### camelCase
+>
+> The first letter is always lowercase but every following word starts with uppercase, e.g. `desertEagle`, `styleGuide`, `aSeriesOfWords`.
+>
+> ###### Snake_case
+>
+> Words can arbitrarily start upper or lowercase but words are separated by an underscore, e.g. `desert_Eagle`, `Style_Guide`, `a_Series_of_Words`.
+
+<a name="terms-var-prop"></a>
+##### Variables / Properties
+
+The words 'variable' and 'property' in most contexts are interchangable. If they are both used together in the same context however:
+
+<a name="terms-property"></a>
+###### Property 
+Usually refers to a variable defined in a class. For example, if `BP_Barrel` had a variable `bExploded`, `bExploded` may be referred to as a property of `BP_Barrel`. 
+
+When in the context of a class, it is often used to imply accessing previously defined data.
+
+<a name="terms-variable"></a>
+###### Variable 
+Usually refers to a variable defined as a function argument or a local variable inside a function.
+
+When in the context of a class, it is often used to convey discussion about its definition and what it will hold.
+
+<a name="0"></a>
+## 0. Principles
+
+These principles have been adapted from [idomatic.js style guide](https://github.com/rwaldron/idiomatic.js/).
+
+<a name="0.1"></a>
+### 0.1 If your UE4 project already has a style guide, you should follow it.
+
+If you are working on a project or with a team that has a pre-existing style guide, it should be respected.  Any inconsistency between an existing style guide and this guide should defer to the existing.
+
+Style guides should be living documents. You should propose style guide changes to an existing style guide as well as this guide if you feel the change benefits all usages.
+
+> #### "Arguments over style are pointless. There should be a style guide, and you should follow it."
+> [_Rebecca Murphey_](https://rmurphey.com)
+
+<a name="0.2"></a>
+### 0.2 All structure, assets, and code in any Unreal Engine 4 project should look like a single person created it, no matter how many people contributed.
+
+Moving from one project to another should not cause a re-learning of style and structure. Conforming to a style guide removes unneeded guesswork and ambiguities.
+
+It also allows for more productive creation and maintenance as one does not need to think about style. Simply follow the instructions. This style guide is written with best practices in mind, meaning that by following this style guide you will also minimize hard to track issues.
+
+<a name="0.3"></a>
+### 0.3 Friends do not let friends have bad style.
+
+If you see someone working either against a style guide or no style guide, try to correct them.
+
+When working within a team or discussing within a community such as [Unreal Slackers](http://join.unrealslackers.org/), it is far easier to help and to ask for help when people are consistent. Nobody likes to help untangle someone's Blueprint spaghetti or deal with assets that have names they can't understand.
+
+If you are helping someone whose work conforms to a different but consistent and sane style guide, you should be able to adapt to it. If they do not conform to any style guide, please direct them here.
+
+<a name="0.4"></a>
+### 0.4 A team without a style guide is no team of mine.
+
+When joining an Unreal Engine 4 team, one of your first questions should be "Do you have a style guide?". If the answer is no, you should be skeptical about their ability to work as a team.
+
+<a name="0.5"></a>
+### 0.5 Don't Break The Law
+
+Gamemakin LLC is not a lawyer, but please don't introduce illegal actions and behavior to a project, including but not limited to:
+
+* Don't distribute content you don't have the rights to distribute
+* Don't infringe on someone else's copyrighted or trademark material
+* Don't steal content
+* Follow licensing restrictions on content, e.g. attribute when attributions are needed
+
+<a name="00"></a>
+## 00. Globally Enforced Opinions
+
+@TODO: Make this section 1 and update this document accordingly. Or maybe we don't?
+
+<a name="00.1"></a>
+### 00.1 Forbidden Characters
+
+#### Identifiers
+
+In any `Identifier` of any kind, **never** use the following unless absolutely forced to:
+
+* White space of any kind
+* Backward slashes `\`
+* Symbols i.e. `#!@$%`
+* Any Unicode character
+
+Any `Identifier` should strive to only have the following characters when possible (the RegEx `[A-Za-z0-9_]+`)
+
+* ABCDEFGHIJKLMNOPQRSTUVWXYZ
+* abcdefghijklmnopqrstuvwxyz
+* 1234567890
+* _ (sparingly)
+
+
+The reasoning for this is this will ensure the greatest compatibility of all data across all platforms across all tools, and help prevent downtime due to potentially bad character handling for identifiers in code you don't control.
 
 <a name="toc"></a>
 ## Table of Contents
 
-> 1. [Introduction](#introduction)
-> 1. [Project Structure](#structure)
-> 1. [Scripts](#scripts)
 > 1. [Asset Naming Conventions](#anc)
-> 1. [Asset Workflows](#asset-workflows)
+> 1. [Directory Structure](#structure)
+> 1. [Blueprints](#bp)
+> 1. [Static Meshes](#s)
+> 1. [Particle Systems](#ps)
+> 1. [Levels / Maps](#levels)
+> 1. [Textures](#textures)
 
-<a name="introduction"></a>
-## 1. Introduction
+<a name="anc"></a>
+<a name="1"></a>
+## 1. Asset Naming Conventions
 
-### Sections
+Naming conventions should be treated as law. A project that conforms to a naming convention is able to have its assets managed, searched, parsed, and maintained with incredible ease.
 
-> 1.1 [Style](#style)
+Most things are prefixed with prefixes being generally an acronym of the asset type followed by an underscore.
 
-> 1.2 [Important Terminology](#importantterminology)
+<a name="base-asset-name"></a>
+<a name="1.1"></a>
+### 1.1 Base Asset Name - `Prefix_BaseAssetName_Variant_Suffix`
 
-<a name="style"></a>
-### 1.1 Style
+All assets should have a _Base Asset Name_. A Base Asset Name represents a logical grouping of related assets. Any asset that is part of this logical group should follow the standard of  `Prefix_BaseAssetName_Variant_Suffix`.
 
-#### If your project already has a style guide, you should follow it.
-If you are working on a project or with a team that has a pre-existing style guide, it should be respected.  Any inconsistency between an existing style guide and this guide should defer to the existing.
+Keeping the pattern `Prefix_BaseAssetName_Variant_Suffix` and in mind and using common sense is generally enough to warrant good asset names. Here are some detailed rules regarding each element.
 
-Style guides should be living documents however and you should propose style guide changes to an existing style guide as well as this guide if you feel the change benefits all usages.
+`Prefix` and `Suffix` are to be determined by the asset type through the following [Asset Name Modifier](#asset-name-modifiers) tables.
 
-> ##### *Arguments over style are pointless. There should be a style guide, and you should follow it.*
-> [_Rebecca Murphey_](https://rmurphey.com)
+`BaseAssetName` should be determined by a short and easily recognizable name related to the context of this group of assets. For example, if you had a character named Bob, all of Bob's assets would have the `BaseAssetName` of `Bob`.
 
-#### All structure, assets, and code in any project should look like a single person created it, no matter how many people contributed.
-Moving from one project to another should not cause a re-learning of style and structure. Conforming to a style guide removes unneeded guesswork and ambiguities.
+For unique and specific variations of assets, `Variant` is either a short and easily recognizable name that represents logical grouping of assets that are a subset of an asset's base name. For example, if Bob had multiple skins these skins should still use `Bob` as the `BaseAssetName` but include a recognizable `Variant`. An 'Evil' skin would be referred to as `Bob_Evil` and a 'Retro' skin would be referred to as `Bob_Retro`.
 
-It also allows for more productive creation and maintenance as one does not need to think about style, simply follow instructions. This style guide is written with best practices in mind, meaning that by following this style guide you will also minimize hard to track issues.
+For unique but generic variations of assets, `Variant` is a two digit number starting at `01`. For example, if you have an environment artist generating nondescript rocks, they would be named `Rock_01`, `Rock_02`, `Rock_03`, etc. Except for rare exceptions, you should never require a three digit variant number. If you have more than 100 assets, you should consider organizing them with different base names or using multiple variant names.
 
-#### Friends do not let friends have bad style.
-If you see someone working either against a style guide or no style guide, try to correct them.
+Depending on how your asset variants are made, you can chain together variant names. For example, if you are creating flooring assets for an Arch Viz project you should use the base name `Flooring` with chained variants such as `Flooring_Marble_01`, `Flooring_Maple_01`, `Flooring_Tile_Squares_01`.
 
-When working within a team or discussing within a community, it is far easier to help and to ask for help when people are consistent. Nobody likes to help untangle someone's spaghetti code or deal with assets with names they can't understand.
+<a name="1.1-examples"></a>
+#### 1.1 Examples
 
-If you are helping someone who's work conforms to a different but consistent and sane style guide, you should be able to adapt to it. If they do not conform to any style guide, please direct them here.
+##### 1.1e1 Bob
 
-<a name="importantterminology"></a>
-### 1.2 Important Terminology
+| Asset Type              | Asset Name                                                 |
+| ----------------------- | ---------------------------------------------------------- |
+| Skeletal Mesh           | SK_Bob                                                     |
+| Material                | M_Bob                                                      |
+| Texture (Diffuse/Albedo)| T_Bob_D                                                    |
+| Texture (Normal)        | T_Bob_N                                                    |
+| Texture (Evil Diffuse)  | T_Bob_Evil_D                                               |
 
-<a name="terms-prefab"></a>
-#### Prefabs
-Unity uses the term Prefab for a system that allows you to create, configure, and store a GameObject complete with all its components, property values, and child GameObjects as a reusable Asset.
+##### 1.1e2 Rocks
 
-<a name="terms-level-map"></a>
-#### Levels/Maps/Scene
-Levels refer to what some people call maps or what Unity calls Scenes. A level contains a collection of objects.
+| Asset Type              | Asset Name                                                 |
+| ----------------------- | ---------------------------------------------------------- |
+| Static Mesh (01)        | S_Rock_01                                                  |
+| Static Mesh (02)        | S_Rock_02                                                  |
+| Static Mesh (03)        | S_Rock_03                                                  |
+| Material                | M_Rock                                                     |
+| Material Instance (Snow)| MI_Rock_Snow                                               |
 
-<a name="terms-serializable"></a>
-#### Serializable
-Variables that are Serializable are shown in the Inspector window in Unity. For more information see Unity's documentation on [Serializable](https://docs.unity3d.com/Manual/script-Serialization.html).
+<a name="asset-name-modifiers"></a>
+<a name="1.2"></a>
+### 1.2 Asset Name Modifiers
 
-<a name="terms-cases"></a>
-#### Cases
-There are a few different ways you can name things. Here are some common casing types:
+When naming an asset, use these tables to determine the prefix and suffix to use with an asset's [Base Asset Name](#base-asset-name).
 
-> ##### PascalCase
-> Capitalize every word and remove all spaces, e.g. `DesertEagle`, `StyleGuide`, `ASeriesOfWords`.
-> 
-> ##### camelCase
-> The first letter is always lowercase but every following word starts with uppercase, e.g. `desertEagle`, `styleGuide`, `aSeriesOfWords`.
->  ##### lowercase
-> All letters are lowercase, e.g. `deserteagle`, 
->
-> ##### Snake_case
-> Words can arbitrarily start upper or lowercase but words are separated by an underscore, e.g. `desert_Eagle`, `Style_Guide`, `a_Series_of_Words`.
+#### Sections
+
+> 1.2.1 [Most Common](#anc-common)
+
+> 1.2.2 [Animations](#anc-animations)
+
+> 1.2.3 [Artificial Intelligence](#anc-ai)
+
+> 1.2.4 [Blueprints](#anc-bp)
+
+> 1.2.5 [Materials](#anc-materials)
+
+> 1.2.6 [Textures](#anc-textures)
+
+> 1.2.7 [Miscellaneous](#anc-misc)
+
+> 1.2.8 [Paper 2D](#anc-paper2d)
+
+> 1.2.9 [Physics](#anc-physics)
+
+> 1.2.10 [Sound](#anc-sounds)
+
+> 1.2.11 [User Interface](#anc-ui)
+
+> 1.2.12 [Effects](#anc-effects)
+
+<a name="anc-common"></a>
+<a name="1.2.1"></a>
+#### 1.2.1 Most Common
+
+| Asset Type              | Prefix     | Suffix     | Notes                            |
+| ----------------------- | ---------- | ---------- | -------------------------------- |
+| Level / Map             |            |            | [Should be in a folder called Maps.](#2.4) |
+| Level (Persistent)      |            | _P         |                                  |
+| Level (Audio)           |            | _Audio     |                                  |
+| Level (Lighting)        |            | _Lighting  |                                  |
+| Level (Geometry)        |            | _Geo       |                                  |
+| Level (Gameplay)        |            | _Gameplay  |                                  |
+| Blueprint               | BP_        |            |                                  |
+| Material                | M_         |            |                                  |
+| Static Mesh             | S_         |            | Many use SM_. We use S_.         |
+| Skeletal Mesh           | SK_        |            |                                  |
+| Texture                 | T_         | _?         | See [Textures](#anc-textures)    |
+| Particle System         | PS_        |            |                                  |
+| Widget Blueprint        | WBP_       |            |                                  |
+
+<a name="anc-animations"></a>
+<a name="1.2.2"></a>
+#### 1.2.2 Animations
+
+| Asset Type              | Prefix     | Suffix     | Notes                            |
+| ----------------------- | ---------- | ---------- | -------------------------------- |
+| Aim Offset              | AO_        |            |                                  |
+| Aim Offset 1D           | AO_        |            |                                  |
+| Animation Blueprint     | ABP_       |            |                                  |
+| Animation Composite     | AC_        |            |                                  |
+| Animation Montage       | AM_        |            |                                  |
+| Animation Sequence      | A_         |            |                                  |
+| Blend Space             | BS_        |            |                                  |
+| Blend Space 1D          | BS_        |            |                                  |
+| Level Sequence          | LS_        |            |                                  |
+| Morph Target            | MT_        |            |                                  |
+| Paper Flipbook          | PFB_       |            |                                  |
+| Rig                     | Rig_       |            |                                  |
+| Control Rig             | CR_        |            |                                  |
+| Skeletal Mesh           | SK_        |            |                                  |
+| Skeleton                | SKEL_      |            |                                  |
+
+<a name="anc-ai"></a>
+<a name="1.2.3"></a>
+### 1.2.3 Artificial Intelligence
+
+| Asset Type              | Prefix     | Suffix     | Notes                            |
+| ----------------------- | ---------- | ---------- | -------------------------------- |
+| AI Controller           | AIC_       |            |                                  |
+| Behavior Tree           | BT_        |            |                                  |
+| Blackboard              | BB_        |            |                                  |
+| Decorator               | BTDecorator_ |          |                                  |
+| Service                 | BTService_ |            |                                  |
+| Task                    | BTTask_    |            |                                  |
+| Environment Query       | EQS_       |            |                                  |
+| EnvQueryContext         | EQS_       | Context    |                                  |
+
+<a name="anc-bp"></a>
+<a name="1.2.4"></a>
+### 1.2.4 Blueprints
+
+| Asset Type              | Prefix     | Suffix     | Notes                            |
+| ----------------------- | ---------- | ---------- | -------------------------------- |
+| Blueprint               | BP_        |            |                                  |
+| Blueprint Component	  | BP_	       | Component  | I.e. BP_InventoryComponent       |
+| Blueprint Function Library | BPFL_   |            |                                  |
+| Blueprint Interface     | BPI_       |            |                                  |
+| Blueprint Macro Library | BPML_      |            | Do not use macro libraries if possible. |
+| Enumeration             | E          |            | No underscore.                   |
+| Structure               | F or S     |            | No underscore.                   |
+| Tutorial Blueprint      | TBP_       |            |                                  |
+| Widget Blueprint        | WBP_       |            |                                  |
+
+<a name="anc-materials"></a>
+<a name="1.2.5"></a>
+### 1.2.5 Materials
+
+| Asset Type                    | Prefix     | Suffix     | Notes                            |
+| ----------------------------- | ---------- | ---------- | -------------------------------- |
+| Material                      | M_         |            |                                  |
+| Material (Post Process)       | PP_        |            |                                  |
+| Material Function             | MF_        |            |                                  |
+| Material Instance             | MI_        |            |                                  |
+| Material Parameter Collection | MPC_       |            |                                  |
+| Subsurface Profile            | SP_        |            |                                  |
+| Physical Materials            | PM_        |            |                                  |
+| Decal                         | M_, MI_    | _Decal     |                                  |
+
+<a name="anc-textures"></a>
+<a name="1.2.6"></a>
+### 1.2.6 Textures
+
+| Asset Type              | Prefix     | Suffix     | Notes                            |
+| ----------------------- | ---------- | ---------- | -------------------------------- |
+| Texture                 | T_         |            |                                  |
+| Texture (Diffuse/Albedo/Base Color)| T_ | _D      |                                  |
+| Texture (Normal)        | T_         | _N         |                                  |
+| Texture (Roughness)     | T_         | _R         |                                  |
+| Texture (Alpha/Opacity) | T_         | _A         |                                  |
+| Texture (Ambient Occlusion) | T_     | _O         |                                  |
+| Texture (Bump)          | T_         | _B         |                                  |
+| Texture (Emissive)      | T_         | _E         |                                  |
+| Texture (Mask)          | T_         | _M         |                                  |
+| Texture (Specular)      | T_         | _S         |                                  |
+| Texture (Metallic)      | T_         | _M         |                                  |
+| Texture (Packed)        | T_         | _*         | See notes below about [packing](#anc-textures-packing). |
+| Texture Cube            | TC_        |            |                                  |
+| Media Texture           | MT_        |            |                                  |
+| Render Target           | RT_        |            |                                  |
+| Cube Render Target      | RTC_       |            |                                  |
+| Texture Light Profile   | TLP        |            |                                  |
+
+<a name="anc-textures-packing"></a>
+<a name="1.2.6.1"></a>
+#### 1.2.6.1 Texture Packing
+It is common practice to pack multiple layers of texture data into one texture. An example of this is packing Emissive, Roughness, Ambient Occlusion together as the Red, Green, and Blue channels of a texture respectively. To determine the suffix, simply stack the given suffix letters from above together, e.g. `_ERO`.
+
+> It is generally acceptable to include an Alpha/Opacity layer in your Diffuse/Albedo's alpha channel and as this is common practice, adding `A` to the `_D` suffix is optional.
+
+Packing 4 channels of data into a texture (RGBA) is not recommended except for an Alpha/Opacity mask in the Diffuse/Albedo's alpha channel as a texture with an alpha channel incurs more overhead than one without.
+
+<a name="anc-misc"></a>
+<a name="1.2.7"></a>
+### 1.2.7 Miscellaneous
+
+| Asset Type                 | Prefix     | Suffix     | Notes                            |
+| -------------------------- | ---------- | ---------- | -------------------------------- |
+| Animated Vector Field      | VFA_       |            |                                  |
+| Camera Anim                | CA_        |            |                                  |
+| Color Curve                | Curve_     | _Color     |                                  |
+| Curve Table                | Curve_     | _Table     |                                  |
+| Data Asset                 | *_         |            | Prefix should be based on class. |
+| Data Table                 | DT_        |            |                                  |
+| Float Curve                | Curve_     | _Float     |                                  |
+| Foliage Type               | FT_        |            |                                  |
+| Force Feedback Effect      | FFE_       |            |                                  |
+| Landscape Grass Type       | LG_        |            |                                  |
+| Landscape Layer            | LL_        |            |                                  |
+| Matinee Data               | Matinee_   |            |                                  |
+| Media Player               | MP_        |            |                                  |
+| Object Library             | OL_        |            |                                  |
+| Redirector                 |            |            | These should be fixed up ASAP.   |
+| Sprite Sheet               | SS_        |            |                                  |
+| Static Vector Field        | VF_        |            |                                  |
+| Substance Graph Instance   | SGI_       |            |                                  |
+| Substance Instance Factory | SIF_       |            |                                  |
+| Touch Interface Setup      | TI_        |            |                                  |
+| Vector Curve               | Curve_     | _Vector    |                                  |
+
+<a name="anc-paper2d"></a>
+<a name="1.2.8"></a>
+### 1.2.8 Paper 2D
+
+| Asset Type              | Prefix     | Suffix     | Notes                            |
+| ----------------------- | ---------- | ---------- | -------------------------------- |
+| Paper Flipbook          | PFB_       |            |                                  |
+| Sprite                  | SPR_       |            |                                  |
+| Sprite Atlas Group      | SPRG_      |            |                                  |
+| Tile Map                | TM_        |            |                                  |
+| Tile Set                | TS_        |            |                                  |
+
+<a name="anc-physics"></a>
+<a name="1.2.9"></a>
+### 1.2.9 Physics
+
+| Asset Type              | Prefix     | Suffix     | Notes                            |
+| ----------------------- | ---------- | ---------- | -------------------------------- |
+| Physical Material       | PM_        |            |                                  |
+| Physics Asset	          | PHYS_      |            |                                  |
+| Destructible Mesh       | DM_        |            |                                  |
+
+<a name="anc-sounds"></a>
+<a name="1.2.10"></a>
+### 1.2.10 Sounds
+
+| Asset Type              | Prefix     | Suffix     | Notes                            |
+| ----------------------- | ---------- | ---------- | -------------------------------- |
+| Dialogue Voice          | DV_        |            |                                  |
+| Dialogue Wave           | DW_        |            |                                  |
+| Media Sound Wave        | MSW_       |            |                                  |
+| Reverb Effect           | Reverb_    |            |                                  |
+| Sound Attenuation       | ATT_       |            |                                  |
+| Sound Class             |            |            | No prefix/suffix. Should be put in a folder called SoundClasses |
+| Sound Concurrency       |            | _SC        | Should be named after a SoundClass |
+| Sound Cue               | A_         | _Cue       |                                  |
+| Sound Mix               | Mix_       |            |                                  |
+| Sound Wave              | A_         |            |                                  |
+
+<a name="anc-ui"></a>
+<a name="1.2.11"></a>
+### 1.2.11 User Interface
+
+| Asset Type              | Prefix     | Suffix     | Notes                            |
+| ----------------------- | ---------- | ---------- | -------------------------------- |
+| Font                    | Font_      |            |                                  |
+| Slate Brush             | Brush_     |            |                                  |
+| Slate Widget Style      | Style_     |            |                                  |
+| Widget Blueprint        | WBP_       |            |                                  |
+
+<a name="anc-effects"></a>
+<a name="1.2.12"></a>
+### 1.2.12 Effects
+
+| Asset Type              | Prefix     | Suffix     | Notes                            |
+| ----------------------- | ---------- | ---------- | -------------------------------- |
+| Particle System         | PS_        |            |                                  |
+| Material (Post Process) | PP_        |            |                                  |
 
 **[⬆ Back to Top](#table-of-contents)**
 
+
+<a name="2"></a>
 <a name="structure"></a>
-## 2. Project Structure
-The directory structure style of a project should be considered law. Asset naming conventions and content directory structure go hand in hand, and a violation of either causes unneeded chaos.
+## 2. Content Directory Structure
 
-In this style, we will be using a structure that relies more on filtering and search abilities of the Project Window for those working with assets to find assets of a specific type instead of another common structure that groups asset types with folders.
+Equally important as asset names, the directory structure style of a project should be considered law. Asset naming conventions and content directory structure go hand in hand, and a violation of either causes unneeded chaos.
 
-> Using a prefix [naming convention](#asset-name-modifiers), using folders to contain assets of similar types such as `Meshes`, `Textures`, and `Materials` is a redundant practice as asset types are already both sorted by prefix as well as able to be filtered in the content browser.
+There are multiple ways to lay out the content of a UE4 project. In this style, we will be using a structure that relies more on filtering and search abilities of the Content Browser for those working with assets to find assets of a specific type instead of another common structure that groups asset types with folders.
+
+> If you are using the prefix [naming convention](#1.2) above, using folders to contain assets of similar types such as `Meshes`, `Textures`, and `Materials` is a redundant practice as asset types are already both sorted by prefix as well as able to be filtered in the content browser.
+
+<a name="2e1"><a>
+### 2e1 Example Project Content Structure
 <pre>
-Assets
-    <a name="#structure-developers">_Developers</a>(Use a `_`to keep this folder at the top)
-        DeveloperName
-            (Work in progress assets)
-    <a name="structure-top-level">ProjectName</a>
-            Characters
-            	Anakin
-            FX
-                Vehicles
-                    Abilities
-                        IonCannon
-                            (Particle Systems, Textures)
-                Weapons
-            Gameplay
-                Characters
-                Equipment
-                Input
-                Vehicles
-                    Abilities
-                    Air
-                        TieFighter
-                            (Models, Textures, Materials, Prefabs)
-            <a name="#structure-levels">_Levels</a>
-                Frontend
-                Act1
-                    Level1
-            Lighting
-                HDRI
-                Lut
-                Textures
-            MaterialLibrary
-            	Debug
-            	Shaders
-            Objects
-                Architecture (Single use big objects)
-                    DeathStar
-                Props (Repeating objects to fill a level)
-                    ObjectSets
-                        DeathStar
-            Scripts
-                AI
-                Gameplay
-                    Input
-                Tools
-            Sound
-                Characters
-                Vehicles
-                    TieFighter
-                        Abilities
-                            Afterburners
-                Weapons
-            UI
-                Art
-                    Buttons
-                Resources
-                    Fonts
-    ExpansionPack (DLC)
-    Plugins
-    ThirdPartySDK  
+|-- Content
+    |-- <a href="#2.2">GenericShooter</a>
+        |-- Art
+        |   |-- Industrial
+        |   |   |-- Ambient
+        |   |   |-- Machinery
+        |   |   |-- Pipes
+        |   |-- Nature
+        |   |   |-- Ambient
+        |   |   |-- Foliage
+        |   |   |-- Rocks
+        |   |   |-- Trees
+        |   |-- Office
+        |-- Characters
+        |   |-- Bob
+        |   |-- Common
+        |   |   |-- <a href="#2.7">Animations</a>
+        |   |   |-- Audio
+        |   |-- Jack
+        |   |-- Steve
+        |   |-- <a href="#2.1.3">Zoe</a>
+        |-- <a href="#2.5">Core</a>
+        |   |-- Characters
+        |   |-- Engine
+        |   |-- <a href="#2.1.2">GameModes</a>
+        |   |-- Interactables
+        |   |-- Pickups
+        |   |-- Weapons
+        |-- Effects
+        |   |-- Electrical
+        |   |-- Fire
+        |   |-- Weather
+        |-- <a href="#2.4">Maps</a>
+        |   |-- Campaign1
+        |   |-- Campaign2
+        |-- <a href="#2.8">MaterialLibrary</a>
+        |   |-- Debug
+        |   |-- Metal
+        |   |-- Paint
+        |   |-- Utility
+        |   |-- Weathering
+        |-- Placeables
+        |   |-- Pickups
+        |-- Weapons
+            |-- Common
+            |-- Pistols
+            |   |-- DesertEagle
+            |   |-- RocketPistol
+            |-- Rifles
 </pre>
-
-
-
 
 The reasons for this structure are listed in the following sub-sections.
 
@@ -157,9 +502,9 @@ The reasons for this structure are listed in the following sub-sections.
 
 > 2.3 [Developer Folders](#structure-developers)
 
-> 2.4 [Levels](#levels)
+> 2.4 [Maps](#structure-maps)
 
-> 2.5 [Define Ownership](#structure-ownership)
+> 2.5 [Core](#structure-core)
 
 > 2.6 [`Assets` and `AssetTypes`](#structure-assettypes)
 
@@ -167,127 +512,137 @@ The reasons for this structure are listed in the following sub-sections.
 
 > 2.8 [Material Library](#structure-material-library)
 
-> 2.9 [Scene Structure](#scene-structure)
-
 
 <a name="2.1"></a>
 <a name="structure-folder-names"><a>
 ### 2.1 Folder Names
+
 These are common rules for naming any folder in the content structure.
 
 <a name="2.1.1"></a>
-#### Always Use [PascalCase](#terms-cases)
+#### 2.1.1 Always Use PascalCase[<sup>*</sup>](#terms-cases)
+
 PascalCase refers to starting a name with a capital letter and then instead of using spaces, every following word also starts with a capital letter. For example, `DesertEagle`, `RocketPistol`, and `ASeriesOfWords`.
 
+See [Cases](#terms-cases).
+
 <a name="2.1.2"></a>
-#### Never Use Spaces
-Re-enforcing [2.1.1](#2.1.1), never use spaces. Spaces can cause various engineering tools and batch processes to fail. Ideally your project's root also contains no spaces and is located somewhere such as `D:\Project` instead of `C:\Users\My Name\My Documents\Unity Projects`.
+#### 2.1.2 Never Use Spaces
+
+Re-enforcing [2.1.1](#2.1.1), never use spaces. Spaces can cause various engineering tools and batch processes to fail. Ideally, your project's root also contains no spaces and is located somewhere such as `D:\Project` instead of `C:\Users\My Name\My Documents\Unreal Projects`.
 
 <a name="2.1.3"></a>
-#### Never Use Unicode Characters And Other Symbols
-If one of your game characters is named 'Zoë', its folder name should be `Zoe`. Unicode characters can be worse than [Spaces](#2.1.2) for engineering tools and some parts applications don't support Unicode characters in paths either.
+#### 2.1.3 Never Use Unicode Characters And Other Symbols
 
-Related to this, if your project has and your computer's user name has a Unicode character (i.e. your name is `Zoë`), any project located in your `My Documents` folder will suffer from this issue. Often simply moving your project to something like `D:\Project` will fix these mysterious issues.
+If one of your game characters is named 'Zoë', its folder name should be `Zoe`. Unicode characters can be worse than [Spaces](#2.1.2) for engineering tool and some parts of UE4 don't support Unicode characters in paths either.
+
+Related to this, if your project has [unexplained issues](https://answers.unrealengine.com/questions/101207/undefined.html) and your computer's user name has a Unicode character (i.e. your name is `Zoë`), any project located in your `My Documents` folder will suffer from this issue. Often simply moving your project to something like `D:\Project` will fix these mysterious issues.
 
 Using other characters outside `a-z`, `A-Z`, and `0-9` such as `@`, `-`, `_`, `,`, `*`, and `#` can also lead to unexpected and hard to track issues on other platforms, source control, and weaker engineering tools. 
-
-<a name="structure-no-empty-folders"></a>
-#### No Empty Folders
-There simply shouldn't be any empty folders. They clutter the content browser.
-
-If you find that the content browser has an empty folder you can't delete, you should perform the following:
-1. Be sure you're using source control.
-1. Navigate to the folder on-disk and delete the assets inside.
-1. Close the editor.
-1. Make sure your source control state is in sync (i.e. if using Perforce, run a Reconcile Offline Work on your content directory)
-1. Open the editor. Confirm everything still works as expected. If it doesn't, revert, figure out what went wrong, and try again.
-1. Ensure the folder is now gone.
-1. Submit changes to source control.
 
 <a name="2.2"></a>
 <a name="structure-top-level"><a>
 ### 2.2 Use A Top Level Folder For Project Specific Assets
-All of a project's assets should exist in a folder named after the project. For example, if your project is named 'Generic Shooter', _all_ of it's content should exist in `Assets/GenericShooter`.
+
+All of a project's assets should exist in a folder named after the project. For example, if your project is named 'Generic Shooter', _all_ of it's content should exist in `Content/GenericShooter`.
 
 > The `Developers` folder is not for assets that your project relies on and therefore is not project specific. See [Developer Folders](#2.3) for details about this.
 
 There are multiple reasons for this approach.
 
 <a name="2.2.1"></a>
-#### No Global Assets
-Often in code style guides it is written that you should not pollute the global namespace and this follows the same principle. When assets are allowed to exist outside of a project folder it often becomes much harder to enforce a strict structure layout as assets not in a folder encourages the bad behavior of not having to organize assets.
+#### 2.2.1 No Global Assets
+
+Often in code style guides it is written that you should not pollute the global namespace and this follows the same principle. When assets are allowed to exist outside of a project folder, it often becomes much harder to enforce a strict structure layout as assets not in a folder encourages the bad behavior of not having to organize assets.
 
 Every asset should have a purpose, otherwise it does not belong in a project. If an asset is an experimental test and shouldn't be used by the project it should be put in a [`Developer`](#2.3) folder.
 
 <a name="2.2.2"></a>
-#### Reduce Migration Conflicts
-When working on multiple projects it is common for a team to copy assets from one project to another if they have made something useful for both. 
+#### 2.2.2 Reduce Migration Conflicts
 
-By placing all project specific assets in a top level folder you reduce the chance of migration conflict when importing those assets into a new project.
+When working on multiple projects it is common for a team to copy assets from one project to another if they have made something useful for both. When this occurs, the easiest way to perform the copy is to use the Content Browser's Migrate functionality as it will copy over not just the selected asset but all of its dependencies.
+
+These dependencies are what can easily get you into trouble. If two project's assets do not have a top level folder and they happen to have similarly named or already previously migrated assets, a new migration can accidentally wipe any changes to the existing assets.
+
+This is also the primary reason why Epic's Marketplace staff enforces the same policy for submitted assets.
+
+After a migration, safe merging of assets can be done using the 'Replace References' tool in the content browser with the added clarity of assets not belonging to a project's top level folder are clearly pending a merge. Once assets are merged and fully migrated, there shouldn't be another top level folder in your Content tree. This method is _100%_ guaranteed to make any migrations that occur completely safe.
 
 <a name="2.2.2e1"></a>
-##### Master Material Example
-For example, say you created a master material in one project that you would like to use in another project so you migrated that asset over. If this asset is not in a top level folder, it may have a name like `Assets/MaterialLibrary/M_Master`. If the target project doesn't have a master material already, this should work without issue.
+##### 2.2.2e1 Master Material Example
 
-As work on one or both projects progress their respective master materials may change to be tailored for their specific projects due to the course of normal development.
+For example, say you created a master material in one project that you would like to use in another project so you migrated that asset over. If this asset is not in a top level folder, it may have a name like `Content/MaterialLibrary/M_Master`. If the target project doesn't have a master material already, this should work without issue.
 
-The issue comes when, for example, an artist for one project created a nice generic modular set of static meshes and someone wants to include that set of static meshes in the second project. If the artist who created the assets used material instances based on `Assets/MaterialLibrary/M_Master` as they're instructed to, when a migration is performed there is a great chance of conflict for the previously migrated `Assets/MaterialLibrary/M_Master` asset.
+As work on one or both projects progress, their respective master materials may change to be tailored for their specific projects due to the course of normal development.
 
-This issue can be hard to predict and hard to account for. The person migrating the static meshes may not be the same person who is familiar with the development of both project's master material, and they may not be even aware that the static meshes in question rely on material instances which then rely on the master material. The Migrate tool requires the entire chain of dependencies to work however, and so it will be forced to grab `Assets/MaterialLibrary/M_Master` when it copies these assets to the other project and it will overwrite the existing asset.
+The issue comes when, for example, an artist for one project created a nice generic modular set of static meshes and someone wants to include that set of static meshes in the second project. If the artist who created the assets used material instances based on `Content/MaterialLibrary/M_Master` as they're instructed to, when a migration is performed there is a great chance of conflict for the previously migrated `Content/MaterialLibrary/M_Master` asset.
+
+This issue can be hard to predict and hard to account for. The person migrating the static meshes may not be the same person who is familiar with the development of both project's master material, and they may not be even aware that the static meshes in question rely on material instances which then rely on the master material. The Migrate tool requires the entire chain of dependencies to work however, and so it will be forced to grab `Content/MaterialLibrary/M_Master` when it copies these assets to the other project and it will overwrite the existing asset.
 
 It is at this point where if the master materials for both projects are incompatible in _any way_, you risk breaking possibly the entire material library for a project as well as any other dependencies that may have already been migrated, simply because assets were not stored in a top level folder. The simple migration of static meshes now becomes a very ugly task.
 
 <a name="2.2.3"></a>
-#### Samples, Templates, and 3rd Party Content Are Risk-Free
-An extension to [2.2.2](#2.2.2), if a team member decides to add sample content, template files, or assets they bought from a 3rd party, it is guaranteed that these new assets will not interfere with the project in any way unless your project's top level folder is not uniquely named.
+#### 2.2.3 Samples, Templates, and Marketplace Content Are Risk-Free
 
-You can not trust 3rd party content to fully conform to the [top level folder rule](#2.2). There exist many assets that have the majority of their content in a top level folder but also have possibly modified Unity sample content as well as level files polluting the global `Assets` folder.
+An extension to [2.2.2](#2.2.2), if a team member decides to add sample content, template files, or assets they bought from the marketplace, it is guaranteed, as long your project's top-level folder is uniquely named,that these new assets will not interfere with your project.
 
-When adhering to [2.2](#2.2), the worst 3rd party conflict you can have is if two 3rd party assets both have the same sample content. If all your assets are in a project specific folder, including sample content you may have moved into your folder, your project will never break.
+You can not trust marketplace content to fully conform to the [top level folder rule](#2.2). There exists many assets that have the majority of their content in a top level folder but also have possibly modified Epic sample content as well as level files polluting the global `Content` folder.
 
-#### DLC, Sub-Projects, and Patches Are Easily Maintained
+When adhering to [2.2](#2.2), the worst marketplace conflict you can have is if two marketplace assets both have the same Epic sample content. If all your assets are in a project specific folder, including sample content you may have moved into your folder, your project will never break.
+
+#### 2.2.4 DLC, Sub-Projects, and Patches Are Easily Maintained
+
 If your project plans to release DLC or has multiple sub-projects associated with it that may either be migrated out or simply not cooked in a build, assets relating to these projects should have their own separate top level content folder. This make cooking DLC separate from main project content far easier. Sub-projects can also be migrated in and out with minimal effort. If you need to change a material of an asset or add some very specific asset override behavior in a patch, you can easily put these changes in a patch folder and work safely without the chance of breaking the core project.
 
 <a name="2.3"></a>
 <a name="structure-developers"></a>
 ### 2.3 Use Developers Folder For Local Testing
+
 During a project's development, it is very common for team members to have a sort of 'sandbox' where they can experiment freely without risking the core project. Because this work may be ongoing, these team members may wish to put their assets on a project's source control server. Not all teams require use of Developer folders, but ones that do use them often run into a common problem with assets submitted to source control.
 
-It is very easy for a team member to accidentally use assets that are not ready for use which will cause issues once those assets are removed. For example, an artist may be iterating on a modular set of static meshes and still working on getting their sizing and grid snapping correct. If a world builder sees these assets in the main project folder, they might use them all over a level not knowing they could be subject to incredible change and/or removal. This causes massive amounts of re-working by everyone on the team to resolve.
+It is very easy for a team member to accidentally use assets that are not ready for use, which will cause issues once those assets are removed. For example, an artist may be iterating on a modular set of static meshes and still working on getting their sizing and grid snapping correct. If a world builder sees these assets in the main project folder, they might use them all over a level not knowing they could be subject to incredible change and/or removal. This causes massive amounts of re-working for everyone on the team to resolve.
 
-If these modular assets were placed in a Developer folder, the world builder should never of had a reason to use them and the whole issue would never happen.
+If these modular assets were placed in a Developer folder, the world builder should never have had a reason to use them and the whole issue would never happen. The Content Browser has specific View Options that will hide Developer folders (they are hidden by default) making it impossible to accidentally use Developer assets under normal use.
 
-Once the assets are ready for use, an artist simply has to move the assets into the project specific folder. This is essentially 'promoting' the assets from experimental to production.
+Once the assets are ready for use, an artist simply has to move the assets into the project specific folder and fix up redirectors. This is essentially 'promoting' the assets from experimental to production.
 
+<a name="2.4"></a>
+<a name="structure-maps"></a>
+### 2.4 All Map[<sup>*</sup>](#terms-level-map) Files Belong In A Folder Called Maps
 
-<a name="levels"></a>
-### 2.4 All [Scene](#terms-level-map) Files Belong In A Folder Called Levels
-Level files are incredibly special and it is common for every project to have its own map naming system, especially if they work with sub-levels or streaming levels. No matter what system of map organization is in place for the specific project, all levels should belong in `Assets/ProjectNameName/Levels`.
+Map files are incredibly special and it is common for every project to have its own map naming system, especially if they work with sub-levels or streaming levels. No matter what system of map organization is in place for the specific project, all levels should belong in `/Content/Project/Maps`.
 
-Being able to tell someone to open a specific map without having to explain where it is is a great time saver and general 'quality of life' improvement. It is common for levels to be within sub-folders of `Levels`, such as `Levels/Campaign1/` or `Levels/Arenas`, but the most important thing here is that they all exist within `Assets/ProjectNameName/Levels`.
+Being able to tell someone to open a specific map without having to explain where it is is a great time saver and general 'quality of life' improvement. It is common for levels to be within sub-folders of `Maps`, such as `Maps/Campaign1/` or `Maps/Arenas`, but the most important thing here is that they all exist within `/Content/Project/Maps`.
 
-This also simplifies the job of cooking for engineers. Wrangling levels for a build process can be extremely frustrating if they have to dig through arbitrary folders for them. If a team's levels are all in one place, it is much harder to accidentally not cook a map in a build. It also simplifies lighting build scripts as well QA processes.
+This also simplifies the job of cooking for engineers. Wrangling levels for a build process can be extremely frustrating if they have to dig through arbitrary folders for them. If a team's maps are all in one place, it is much harder to accidentally not cook a map in a build. It also simplifies lighting build scripts as well as QA processes.
 
 <a name="2.5"></a>
-<a name="structure-ownership"></a>
-### 2.5 Define Ownership
-In teams of more than one, define ownership of zone/assets/features. Some assets like scenes or prefabs do not handle simultaneous changes by multiple people very well, creating conflict. Having a single person who can change (or give the right to change) a given assets helps to avoid that problem.
+<a name="structure-core"></a>
+### 2.5 Use A `Core` Folder For Critical Blueprints And Other Assets
+
+Use `/Content/Project/Core` folder for assets that are absolutely fundamental to a project's workings. For example, base `GameMode`, `Character`, `PlayerController`, `GameState`, `PlayerState`, and related Blueprints should live here.
+
+This creates a very clear "don't touch these" message for other team members. Non-engineers should have very little reason to enter the `Core` folder. Following good code structure style, designers should be making their gameplay tweaks in child classes that expose functionality. World builders should be using prefab Blueprints in designated folders instead of potentially abusing base classes.
+
+For example, if your project requires pickups that can be placed in a level, there should exist a base Pickup class in `Core/Pickups` that defines base behavior for a pickup. Specific pickups such as a Health or Ammo should exist in a folder such as `/Content/Project/Placeables/Pickups/`. Game designers can define and tweak pickups in this folder however they please, but they should not touch `Core/Pickups` as they may unintentionally break pickups project-wide.
 
 <a name="2.6"></a>
 <a name="structure-assettypes"></a>
 ### 2.6 Do Not Create Folders Called `Assets` or `AssetTypes`
 
 <a name="2.6.1"></a>
-#### Creating a folder named `Assets` is redundant.
+#### 2.6.1 Creating a folder named `Assets` is redundant.
+
 All assets are assets.
 
 <a name="2.6.2"></a>
-#### Creating a folder named `Meshes`, `Textures`, or `Materials` is redundant.
+#### 2.6.2 Creating a folder named `Meshes`, `Textures`, or `Materials` is redundant.
+
 All asset names are named with their asset type in mind. These folders offer only redundant information and the use of these folders can easily be replaced with the robust and easy to use filtering system the Content Browser provides.
 
-Want to view only static mesh in `Environment/Rocks/`? Simply turn on the Static Mesh filter. If all assets are named correctly, they will also be sorted in alphabetical order regardless of prefixes. Want to view both static meshes and skeletal meshes? Simply turn on both filters. this eliminates the need to potentially have to `Control-Click` select two folders in the Content Browser's tree view.
+Want to view only static mesh in `Environment/Rocks/`? Simply turn on the Static Mesh filter. If all assets are named correctly, they will also be sorted in alphabetical order regardless of prefixes. Want to view both static meshes and skeletal meshes? Simply turn on both filters. This eliminates the need to potentially have to `Control-Click` select two folders in the Content Browser's tree view.
 
-> This also extends the full path name of an asset for very little benefit. The `SM_` prefix for a static mesh is only three characters, whereas `Meshes/` is seven characters.
+> This also extends the full path name of an asset for very little benefit. The `S_` prefix for a static mesh is only two characters, whereas `Meshes/` is seven characters.
 
 Not doing this also prevents the inevitability of someone putting a static mesh or a texture in a `Materials` folder.
 
@@ -307,7 +662,7 @@ For example, animations that are shared across multiple characters should lay in
 <a name="structure-material-library"></a>
 ### 2.8 `MaterialLibrary`
 
-If your project makes use of master materials, layered materials, or any form of reusable materials or textures that do not belong to any subset of assets, these assets should be located in `Assets/ProjectName/MaterialLibrary`.
+If your project makes use of master materials, layered materials, or any form of reusable materials or textures that do not belong to any subset of assets, these assets should be located in `Content/Project/MaterialLibrary`.
 
 This way all 'global' materials have a place to live and are easily located.
 
@@ -318,228 +673,142 @@ The `MaterialLibrary` doesn't have to consist of purely materials. Shared utilit
 Any testing or debug materials should be within `MaterialLibrary/Debug`. This allows debug materials to be easily stripped from a project before shipping and makes it incredibly apparent if production assets are using them if reference errors are shown.
 
 <a name="2.9"></a>
-<a name="scene-structure"></a>
-## 2.9 Scene Structure
-Next to the project’s hierarchy, there’s also scene hierarchy. As before, we’ll present you a template. You can adjust it to your needs. Use named empty game objects as scene folders.
+<a name="structure-no-empty-folders"></a>
+### 2.9 No Empty Folders
 
-<pre>
-Debug
-Management
-UI
-Cameras
-Lights
-World
-    Terrain
-    Props
-Gameplay
-	Actors
-	Items
-_Dynamic
-</pre>
+There simply shouldn't be any empty folders. They clutter the content browser.
 
- - All empty objects should be located at 0,0,0 with default rotation and scale.
- - For empty objects that are only containers for scripts, use “@” as prefix – e.g. @Cheats
- - When you’re instantiating an object in runtime, make sure to put it in _Dynamic – do not pollute the root of your hierarchy or you will find it difficult to navigate through it.
+If you find that the content browser has an empty folder you can't delete, you should perform the following:
+1. Be sure you're using source control.
+1. Immediately run Fix Up Redirectors on your project.
+1. Navigate to the folder on-disk and delete the assets inside.
+1. Close the editor.
+1. Make sure your source control state is in sync (i.e. if using Perforce, run a Reconcile Offline Work on your content directory)
+1. Open the editor. Confirm everything still works as expected. If it doesn't, revert, figure out what went wrong, and try again.
+1. Ensure the folder is now gone.
+1. Submit changes to source control.
 
 **[⬆ Back to Top](#table-of-contents)**
 
-<a name="scripts"></a>
 
-## 3. Scripts
+<a name="3"></a>
+<a name="bp"></a>
+## 3. Blueprints
 
-This section will focus on C# classes and their internals. When possible, style rules conform to Microsoft's C# standard.
+This section will focus on Blueprint classes and their internals. When possible, style rules conform to [Epic's Coding Standard](https://docs.unrealengine.com/latest/INT/Programming/Development/CodingStandard).
+
+Remember: Blueprinting badly bears blunders, beware! (Phrase by [KorkuVeren](http://github.com/KorkuVeren))
 
 ### Sections
-> 3.1 [Class Organization](#classorganization)
 
-> 3.2 [Compiling](#compiling)
+> 3.1 [Compiling](#bp-compiling)
 
-> 3.3 [Variables](#variables)
+> 3.2 [Variables](#bp-vars)
 
-> 3.4 [Functions](#functions)
+> 3.3 [Functions](#bp-functions)
 
-<a name="classorganization"></a>
-### 3.1 Class Organization
-Source files should contain only one public type, although multiple internal classes are allowed.
+> 3.4 [Graphs](#bp-graphs)
 
-Source files should be given the name of the public class in the file.
-
-Organize namespaces with a clearly defined structure,
-
-Class members should be alphabetized, and grouped into sections:
-* Constant Fields
-* Static Fields
-* Fields
-* Constructors
-* Properties
-* Events / Delegates
-* LifeCycle Methods (Awake, OnEnable, OnDisable, OnDestroy)
-* Public Methods
-* Private Methods
-* Nested types
-
-Within each of these groups order by access:
-* public
-* internal
-* protected
-* private
-```
-namespace ProjectName
-{
-	/// <summary>  
-	/// Brief summary of what the class does
-	/// </summary>
-    public class Account
-    {
-      #region Fields
-      
-      [Tooltip("Public variables set in the Inspector, should have a Tooltip")]
-      public static string BankName;
-      
-	  /// <summary>  
-	  /// They should also have a summary
-	  /// </summary>
-      public static decimal Reserves;
- 
-	  public string BankName;
-	  public const string ShippingType = "DropShip";
-	  
-	  private float _timeToDie;
-	  
-	  #endregion
-	  
-	  #region Properties
-	  
-      public string Number {get; set;}
-      public DateTime DateOpened {get; set;}
-      public DateTime DateClosed {get; set;}
-      public decimal Balance {get; set;}
-            
-	  #endregion
-	 
-	  #region LifeCycle
-	  
-      public Awake()
-      {
-        // ...
-      }
-      
-      #endregion
-	  #region Public Methods
-	  
-      public AddObjectToBank()
-      {
-        // ...
-      }
-      
-      #endregion
-    }
-}
-```
-
-#### Script Templates
-To save some time you can overwrite Unity's default script template with your own  to automatically setup the namespace and regions etc. See this Unity [support](https://support.unity3d.com/hc/en-us/articles/210223733-How-to-customize-Unity-script-templates) article to learn how.
-
-<a name="namespace"></a>
-#### Namespace
-Use a namespace to ensure your scoping of classes/enum/interface/etc won't conflict with existing ones from other namespaces or the global namespace. The project should at minimum use the projects name for the Namespace to prevent conflicts with any imported Third Party assets.
-
-#### All Public Functions Should Have A Summary
-
-Simply, any function that has an access modifier of Public should have its summary filled out. 
-
-```
-/// <summary>
-/// Fire a gun
-/// </summary>
-public void Fire()
-{
-// Fire the gun.
-}
-```
-
-#### Foldout Groups
-If a class has only a small number of variables, Foldout Groups are not required.
-
-If a class has a moderate amount of variables (5-10), all [Serializable](#serializable) variables should have a non-default Foldout Group assigned. A common category is `Config`.
-
-To create Foldout Groups there are 2 options in Unity. 
-
-* The first is to define a `[Serializable] public Class` inside the main class however this can have a performance impact. This allows the use of the same variable name to be shared.
-* The second option is to use the Foldout Group Attribute available with [Odin Inspector](https://odininspector.com/).
-
-```
-[[Serializable](https://docs.unity3d.com/ScriptReference/Serializable.html)]
-public struct PlayerStats
-	{
-        public int MovementSpeed;
-    }
-    
-[FoldoutGroup("Interactable")]
-public int MovementSpeed = 1;
-```
-
-#### Commenting
-Comments should be used to describe intention, algorithmic overview, and/or logical flow.
-It would be ideal if from reading the comments alone someone other than the author could understand a function’s intended behavior and general operation.
-
-While there are no minimum comment requirements and certainly some very small routines need no commenting at all, it is hoped that most routines will have comments reflecting the programmer’s intent and approach.
-
-##### Comment Style
-Place the comment on a separate line, not at the end of a line of code.
-
-Begin comment text with an uppercase letter.
-
-End comment text with a period.
-
-Insert one space between the comment delimiter (//) and the comment text, as shown in the following example.
-
-The // (two slashes) style of comment tags should be used in most situations. Where ever possible, place comments above the code instead of beside it. Here are some examples:
-```
-        // Sample comment above a variable.
-        private int _myInt = 5;
-```
-
-#### Regions
-The `#region` directive enables you to collapse and hide sections of code in C# files. The ability to hide code selectively makes your files more manageable and easier to read. 
-```
-#region "This is the code to be collapsed"
-    Private components As System.ComponentModel.Container
-#endregion
-```
-
-#### Spacing
-Do use a single space after a comma between function arguments.
-
-Example: `Console.In.Read(myChar, 0, 1);`
-* Do not use a space after the parenthesis and function arguments.
-* Do not use spaces between a function name and parenthesis.
-* Do not use spaces inside brackets.
 <a name="3.1"></a>
-<a name="compiling"></a>
-### 3.2 Compiling
-All scripts should compile with zero warnings and zero errors. You should fix script warnings and errors immediately as they can quickly cascade into very scary unexpected behavior.
+<a name="bp-compiling"></a>
+### 3.1 Compiling
 
-Do *not* submit broken scripts to source control. If you must store them on source control, shelve them instead.
+All blueprints should compile with zero warnings and zero errors. You should fix blueprint warnings and errors immediately as they can quickly cascade into very scary unexpected behavior.
 
-### 3.3 Variables
+Do *not* submit broken blueprints to source control. If you must store them on source control, shelve them instead.
+
+Broken blueprints can cause problems that manifest in other ways, such as broken references, unexpected behavior, cooking failures, and frequent unneeded recompilation. A broken blueprint has the power to break your entire game.
+
+<a name="3.2"></a>
+<a name="bp-vars"></a>
+### 3.2 Variables
+
 The words `variable` and `property` may be used interchangeably.
 
-#### Variable Naming
+#### Sections
 
-##### Nouns
-All non-boolean variable names must be clear, unambiguous, and descriptive nouns. 
+> 3.2.1 [Naming](#bp-vars)
 
-##### Case
-All variables use PascalCase unless marked as [private](#privatevariables) which use camelCase. 
+> 3.2.2 [Editable](#bp-vars-editable)
 
-Use PascalCase for abbreviations of 4 characters or more (3 chars are both uppercase).
+> 3.2.3 [Categories](#bp-vars-categories)
 
-##### Considered Context
-All variable names must not be redundant with their context as all variable references in the class will always have context.
+> 3.2.4 [Access](#bp-vars-access)
 
-###### Considered Context Examples:
-Consider a Class called `PlayerCharacter`.
+> 3.2.5 [Advanced](#bp-vars-advanced)
+
+> 3.2.6 [Transient](#bp-vars-transient)
+
+> 3.2.7 [Config](#bp-vars-config)
+
+<a name="3.2.1"></a>
+<a name="bp-var-naming"></a>
+#### 3.2.1 Naming
+
+<a name="3.2.1.1"></a>
+<a name="bp-var-naming-nouns"></a>
+##### 3.2.1.1 Nouns
+
+All non-boolean variable names must be clear, unambiguous, and descriptive nouns.
+
+<a name="3.2.1.2"></a>
+<a name="bp-var-naming-case"></a>
+##### 3.2.1.2 PascalCase
+
+All non-boolean variables should be in the form of [PascalCase](#terms-cases).
+
+<a name="3.2.1.2e"></a>
+###### 3.2.1.2e Examples:
+
+* `Score`
+* `Kills`
+* `TargetPlayer`
+* `Range`
+* `CrosshairColor`
+* `AbilityID`
+
+<a name="3.2.1.3"></a>
+<a name="bp-var-bool-prefix"></a>
+##### 3.2.1.3 Boolean `b` Prefix
+
+All booleans should be named in PascalCase but prefixed with a lowercase `b`.
+
+Example: Use `bDead` and `bEvil`, **not** `Dead` and `Evil`.
+
+UE4 Blueprint editors know not to include the `b` in user-friendly displays of the variable.
+
+<a name="3.2.1.4"></a>
+<a name="bp-var-bool-names"></a>
+##### 3.2.1.4 Boolean Names
+
+<a name="3.2.1.4.1"></a>
+###### 3.2.1.4.1 General And Independent State Information
+
+All booleans should be named as descriptive adjectives when possible if representing general information. Do not include words that phrase the variable as a question, such as `Is`. This is reserved for functions.
+
+Example: Use `bDead` and `bHostile` **not** `bIsDead` and `bIsHostile`.
+
+Try to not use verbs such as `bRunning`. Verbs tend to lead to complex states.
+
+<a name="3.2.1.4.2"></a>
+###### 3.2.1.4.2 Complex States
+
+Do not to use booleans to represent complex and/or dependent states. This makes state adding and removing complex and no longer easily readable. Use an enumeration instead.
+
+Example: When defining a weapon, do **not** use `bReloading` and `bEquipping` if a weapon can't be both reloading and equipping. Define an enumeration named `EWeaponState` and use a variable with this type named `WeaponState` instead. This makes it far easier to add new states to weapons.
+
+Example: Do **not** use `bRunning` if you also need `bWalking` or `bSprinting`. This should be defined as an enumeration with clearly defined state names.
+
+<a name="3.2.1.5"></a>
+<a name="bp-vars-naming-context"></a>
+##### 3.2.1.5 Considered Context
+
+All variable names must not be redundant with their context as all variable references in Blueprint will always have context.
+
+<a name="3.2.1.5e"></a>
+###### 3.2.1.5e Examples:
+
+Consider a Blueprint called `BP_PlayerCharacter`.
 
 **Bad**
 
@@ -550,7 +819,7 @@ Consider a Class called `PlayerCharacter`.
 * `CharacterSkills`
 * `ChosenCharacterSkin`
 
-All of these variables are named redundantly. It is implied that the variable is representative of the `PlayerCharacter` it belongs to because it is `PlayerCharacter` that is defining these variables.
+All of these variables are named redundantly. It is implied that the variable is representative of the `BP_PlayerCharacter` it belongs to because it is `BP_PlayerCharacter` that is defining these variables.
 
 **Good**
 
@@ -561,131 +830,171 @@ All of these variables are named redundantly. It is implied that the variable is
 * `Skills`
 * `Skin`
 
-#### Variable Access Level
-In C#, variables have a concept of access level. Public means any code outside the class can access the variable. Protected means only the class and any child classes can access this variable internally. Private means only this class and no child classes can access this variable.
-Variables should only be made public if necessary.
+<a name="3.2.1.6"></a>
+<a name="bp-vars-naming-atomic"></a>
+##### 3.2.1.6 Do _Not_ Include Atomic Type Names
 
-Prefer to use the attribute `[SerializeField]` instead of making a variable public.
+Atomic or primitive variables are variables that represent data in their simplest form, such as booleans, integers, floats, and enumerations.
 
-##### Local Variables
-Local variables should use camelCase.
+Strings and vectors are considered atomic in terms of style when working with Blueprints, however they are technically not atomic.
 
-###### Implicitly Typed Local Variables
-Use implicit typing for local variables when the type of the variable is obvious from the right side of the assignment, or when the precise type is not important.
-```
-var var1 = "This is clearly a string.";
-var var2 = 27;
-var var3 = Convert.ToInt32(Console.ReadLine());
-// Also used in for loops
-for (var i = 0; i < bountyHunterFleets.Length; ++i) {};
-```
+> While vectors consist of three floats, vectors are often able to be manipulated as a whole, same with rotators.
 
-Do not use var when the type is not apparent from the right side of the assignment.
-Example
-```
-int var4 = ExampleClass.ResultSoFar();
-```
+> Do _not_ consider Text variables as atomic, they are secretly hiding localization functionality. The atomic type of a string of characters is `String`, not `Text`.
 
-<a name="privatevariables"></a>
-##### Private Variables
-Private variables should have a prefix with a underscore `_myVariable` and use camelCase.
+Atomic variables should not have their type name in their name.
 
-Unless it is known that a variable should only be accessed within the class it is defined and never a child class, do not mark variables as private. Until variables are able to be marked `protected`, reserve private for when you absolutely know you want to restrict child class usage.
+Example: Use `Score`, `Kills`, and `Description` **not** `ScoreFloat`, `FloatKills`, `DescriptionString`.
 
-##### Do _Not_ use Hungarian notation
-Do _not_ use Hungarian notation or any other type identification in identifiers
-```
-// Correct
-int counter;
-string name;
- 
-// Avoid
-int iCounter;
-string strName;
-```
+The only exception to this rule is when a variable represents 'a number of' something to be counted _and_ when using a name without a variable type is not easy to read.
 
-#### Variables accessible in the Editor
+Example: A fence generator needs to generate X number of posts. Store X in `NumPosts` or `PostsCount` instead of `Posts` as `Posts` may potentially read as an Array of a variable type named `Post`.
 
-##### Tooltips 
-All [Serializable](#serializable) variables should have a description in their `[Tooltip]` fields that explains how changing this value affects the behavior of the script.
+<a name="3.2.1.7"></a>
+<a name="bp-vars-naming-complex"></a>
+##### 3.2.1.7 Do Include Non-Atomic Type Names
 
-##### Variable Slider And Value Ranges
-All [Serializable](#serializable) variables should make use of slider and value ranges if there is ever a value that a variable should _not_ be set to.
+Non-atomic or complex variables are variables that represent data as a collection of atomic variables. Structs, Classes, Interfaces, and primitives with hidden behavior such as `Text` and `Name` all qualify under this rule.
 
-Example: A script that generates fence posts might have an editable variable named `PostsCount` and a value of -1 would not make any sense. Use the range fields `[Range(min, max)]` to mark 0 as a minimum.
+> While an Array of an atomic variable type is a list of variables, Arrays do not change the 'atomicness' of a variable type.
+
+These variables should include their type name while still considering their context.
+
+If a class owns an instance of a complex variable, i.e. if a `BP_PlayerCharacter` owns a `BP_Hat`, it should be stored as the variable type as without any name modifications.
+
+Example: Use `Hat`, `Flag`, and `Ability` **not** `MyHat`, `MyFlag`, and `PlayerAbility`.
+
+If a class does not own the value a complex variable represents, you should use a noun along with the variable type.
+
+Example: If a `BP_Turret` has the ability to target a `BP_PlayerCharacter`, it should store its target as `TargetPlayer` as when in the context of `BP_Turret` it should be clear that it is a reference to another complex variable type that it does not own.
+
+
+<a name="3.2.1.8"></a>
+<a name="bp-vars-naming-arrays"></a>
+##### 3.2.1.8 Arrays
+
+Arrays follow the same naming rules as above, but should be named as a plural noun.
+
+Example: Use `Targets`, `Hats`, and `EnemyPlayers`, **not** `TargetList`, `HatArray`, `EnemyPlayerArray`.
+
+
+<a name="3.2.2"></a>
+<a name="bp-vars-editable"></a>
+#### 3.2.2 Editable Variables
+
+All variables that are safe to change the value of in order to configure behavior of a blueprint should be marked as `Editable`.
+
+Conversely, all variables that are not safe to change or should not be exposed to designers should _not_ be marked as editable, unless for engineering reasons the variable must be marked as `Expose On Spawn`.
+
+Do not arbitrarily mark variables as `Editable`.
+
+<a name="3.2.2.1"></a>
+<a name="bp-vars-editable-tooltips"></a>
+##### 3.2.2.1 Tooltips
+
+All `Editable` variables, including those marked editable just so they can be marked as `Expose On Spawn`, should have a description in their `Tooltip` fields that explains how changing this value affects the behavior of the blueprint.
+
+<a name="3.2.2.2"></a>
+<a name="bp-vars-editable-ranges"></a>
+##### 3.2.2.2 Slider And Value Ranges
+
+All `Editable` variables should make use of slider and value ranges if there is ever a value that a variable should _not_ be set to.
+
+Example: A blueprint that generates fence posts might have an editable variable named `PostsCount` and a value of -1 would not make any sense. Use the range fields to mark 0 as a minimum.
 
 If an editable variable is used in a Construction Script, it should have a reasonable Slider Range defined so that someone can not accidentally assign it a large value that could crash the editor.
 
 A Value Range only needs to be defined if the bounds of a value are known. While a Slider Range prevents accidental large number inputs, an undefined Value Range allows a user to specify a value outside the Slider Range that may be considered 'dangerous' but still valid.
 
-#### Variable Types
+<a name="3.2.3"></a>
+<a name="bp-vars-categories"></a>
+#### 3.2.3 Categories
 
-##### Booleans
+If a class has only a small number of variables, categories are not required.
 
-###### Boolean Prefix
-All booleans should be named in PascalCase but prefixed with a verb.
+If a class has a moderate amount of variables (5-10), all `Editable` variables should have a non-default category assigned. A common category is `Config`.
 
-Example: Use `isDead` and `hasItem`, **not** `Dead` and `Item`.
+If a class has a large amount of variables, all `Editable` variables should be categorized into sub-categories using the category `Config` as the base category. Non-editable variables should be categorized into descriptive categories describing their usage. 
 
-###### Boolean Names
-All booleans should be named as descriptive adjectives when possible if representing general information.
+> You can define sub-categories by using the pipe character `|`, i.e. `Config | Animations`.
 
-Try to not use verbs such as `isRunning`. Verbs tend to lead to complex states.
+Example: A weapon class set of variables might be organized as:
 
-###### Boolean Complex States
-Do not use booleans to represent complex and/or dependent states. This makes state adding and removing complex and no longer easily readable. Use an enumeration instead.
+	|-- Config
+	|	|-- Animations
+	|	|-- Effects
+	|	|-- Audio
+	|	|-- Recoil
+	|	|-- Timings
+	|-- Animations
+	|-- State
+	|-- Visuals
 
-Example: When defining a weapon, do **not** use `isReloading` and `isEquipping` if a weapon can't be both reloading and equipping. Define an enumeration named `WeaponState` and use a variable with this type named `WeaponState` instead. This makes it far easier to add new states to weapons.
+<a name="3.2.4"></a>
+<a name="bp-vars-access"></a>
+#### 3.2.4 Variable Access Level
 
-##### Enums
-Enums use PascalCase and use singular names for enums and their values. Exception: bit field enums should be plural. Enums can be placed outside the class space to provide global access.
+In C++, variables have a concept of access level. Public means any code outside the class can access the variable. Protected means only the class and any child classes can access this variable internally. Private means only this class and no child classes can access this variable.
 
-Example: 
-```
-public enum WeaponType
-{
-    Knife,
-    Gun
-}
+Blueprints do not have a defined concept of protected access currently.
 
-// Enum can have multiple values
-[Flags]
-public enum Dockings
-{
-	None = 0,
-	Top = 1,
-}
+Treat `Editable` variables as public variables. Treat non-editable variables as protected variables.
 
-public WeaponType Weapon
-```
+<a name="3.2.4.1"></a>
+<a name="bp-vars-access-private"></a>
+##### 3.2.4.1 Private Variables
 
-##### Arrays
-Arrays follow the same naming rules as above, but should be named as a plural noun.
+Unless it is known that a variable should only be accessed within the class it is defined and never a child class, do not mark variables as private. Until variables are able to be marked `protected`, reserve private for when you absolutely know you want to restrict child class usage.
 
-Example: Use `Targets`, `Hats`, and `EnemyPlayers`, not `TargetList`, `HatArray`, `EnemyPlayerArray`.
+<a name="3.2.5"></a>
+<a name="bp-vars-advanced"></a>
+#### 3.2.5 Advanced Display
 
-##### Interfaces
-Interfaces are led with a capital `I` then followed with PascalCase.
+If a variable should be editable but often untouched, mark it as `Advanced Display`. This makes the variable hidden unless the advanced display arrow is clicked.
 
-Example: ```public interface ICanEat { }```
+To find the `Advanced Display` option, it is listed as an advanced displayed variable in the variable details list.
 
-<a name="functions"></a>
-### 3.4 Functions, Events, and Event Dispatchers
+<a name="3.2.6"></a>
+<a name="bp-vars-transient"></a>
+#### 3.2.6 Transient Variables
+
+Transient variables are variables that do not need to have their value saved and loaded and have an initial value of zero or null. This is useful for references to other objects and actors who's value isn't known until run-time. This prevents the editor from ever saving a reference to it, and speeds up saving and loading of the blueprint class.
+
+Because of this, all transient variables should always be initialized as zero or null. To do otherwise would result in hard to debug errors.
+
+<a name="3.2.7"></a>
+<a name="bp-vars-config"></a>
+#### 3.2.8 Config Variables
+
+Do not use the `Config Variable` flag. This makes it harder for designers to control blueprint behavior. Config variables should only be used in C++ for rarely changed variables. Think of them as `Advanced Advanced Display` variables.
+
+<a name="3.3"></a>
+<a name="bp-functions"></a>
+### 3.3 Functions, Events, and Event Dispatchers
+
 This section describes how you should author functions, events, and event dispatchers. Everything that applies to functions also applies to events, unless otherwise noted.
 
-#### Function Naming
+<a name="3.3.1"></a>
+<a name="bp-funcs-naming"></a>
+#### 3.3.1 Function Naming
+
 The naming of functions, events, and event dispatchers is critically important. Based on the name alone, certain assumptions can be made about functions. For example:
 
 * Is it a pure function?
 * Is it fetching state information?
 * Is it a handler?
+* Is it an RPC?
 * What is its purpose?
 
 These questions and more can all be answered when functions are named appropriately.
 
-<a name="function-verbrule"></a>
-#### All Functions Should Be Verbs
-All functions and events perform some form of action, whether its getting info, calculating data, or causing something to explode. Therefore, all functions should start with verbs. They should be worded in the present tense whenever possible. They should also have some context as to what they are doing.
+<a name="3.3.1.1"></a>
+<a name="bp-funcs-naming-verbs"></a>
+#### 3.3.1.1 All Functions Should Be Verbs
+
+All functions and events perform some form of action, whether its getting info, calculating data, or causing something to explode. Therefore, all functions should all start with verbs. They should be worded in the present tense whenever possible. They should also have some context as to what they are doing.
+
+`OnRep` functions, event handlers, and event dispatchers are an exception to this rule.
 
 Good examples:
 
@@ -708,8 +1017,17 @@ Bad examples:
 * `PlayerState` - Nouns are ambiguous.
 * `Color` - Verb with no context, or ambiguous noun.
 
-#### Functions Returning Bool Should Ask Questions
-When writing a function that does not change the state of or modify any object and is purely for getting information, state, or computing a yes/no value, it should ask a question. This should also follow [the verb rule](#function-verbrule).
+<a name="3.3.1.2"></a>
+<a name="bp-funcs-naming-onrep"></a>
+#### 3.3.1.2 Property RepNotify Functions Always `OnRep_Variable`
+
+All functions for replicated with notification variables should have the form `OnRep_Variable`. This is forced by the Blueprint editor. If you are writing a C++ `OnRep` function however, it should also follow this convention when exposing it to Blueprints.
+
+<a name="3.3.1.3"></a>
+<a name="bp-funcs-naming-bool"></a>
+#### 3.3.1.3 Info Functions Returning Bool Should Ask Questions
+
+When writing a function that does not change the state of or modify any object and is purely for getting information, state, or computing a yes/no value, it should ask a question. This should also follow [the verb rule](#bp-funcs-naming-verbs).
 
 This is extremely important as if a question is not asked, it may be assumed that the function performs an action and is returning whether that action succeeded.
 
@@ -732,8 +1050,15 @@ Bad examples:
 * `Dead` - Is dead? Will deaden?
 * `Visibility` - Is visible? Set visibility? A description of flying conditions?
 
-#### Event Handlers and Dispatchers Should Start With `On`
-Any function that handles an event or dispatches an event should start with `On` and continue to follow [the verb rule](#function-verbrule).
+<a name="3.3.1.4"></a>
+<a name="bp-funcs-naming-eventhandlers"></a>
+#### 3.3.1.4 Event Handlers and Dispatchers Should Start With `On`
+
+Any function that handles an event or dispatches an event should start with `On` and continue to follow [the verb rule](#bp-funcs-naming-verbs). The verb may move to the end however if past-tense reads better.
+
+[Collocations](http://dictionary.cambridge.org/us/grammar/british-grammar/about-words-clauses-and-sentences/collocation) of the word `On` are exempt from following the verb rule.
+
+`Handle` is not allowed. It is 'Unreal' to use `On` instead of `Handle`, while other frameworks may prefer to use `Handle` instead of `On`.
 
 Good examples:
 
@@ -749,402 +1074,339 @@ Bad examples:
 
 * `OnData`
 * `OnTarget`
+* `HandleMessage`
+* `HandleDeath`
+
+<a name="3.3.1.5"></a>
+<a name="bp-funcs-naming-rpcs"></a>
+#### 3.3.1.5 Remote Procedure Calls Should Be Prefixed With Target
+
+Any time an RPC is created, it should be prefixed with either `Server`, `Client`, or `Multicast`. No exceptions.
+
+After the prefix, follow all other rules regarding function naming.
+
+Good examples:
+
+* `ServerFireWeapon`
+* `ClientNotifyDeath`
+* `MulticastSpawnTracerEffect`
+
+Bad examples:
+
+* `FireWeapon` - Does not indicate its an RPC of some kind.
+* `ServerClientBroadcast` - Confusing.
+* `AllNotifyDeath` - Use `Multicast`, never `All`.
+* `ClientWeapon` - No verb, ambiguous.
+
+
+<a name="3.3.2"></a>
+<a name="bp-funcs-return"></a>
+#### 3.3.2 All Functions Must Have Return Nodes
+
+All functions must have return nodes, no exceptions.
+
+Return nodes explicitly note that a function has finished its execution. In a world where blueprints can be filled with `Sequence`, `ForLoopWithBreak`, and backwards reroute nodes, explicit execution flow is important for readability, maintenance, and easier debugging.
+
+The Blueprint compiler is able to follow the flow of execution and will warn you if there is a branch of your code with an unhandled return or bad flow if you use return nodes.
+
+In situations like where a programmer may add a pin to a Sequence node or add logic after a for loop completes but the loop iteration might return early, this can often result in an accidental error in code flow. The warnings the Blueprint compiler will alert everyone of these issues immediately.
+
+<a name="3.3.3"></a>
+<a name="bp-graphs-funcs-node-limit"></a>
+#### 3.3.3 No Function Should Have More Than 50 Nodes
+
+Simply, no function should have more than 50 nodes. Any function this big should be broken down into smaller functions for readability and ease of maintenance.
+
+The following nodes are not counted as they are deemed to not increase function complexity:
+
+* Comment
+* Route
+* Cast
+* Getting a Variable
+* Breaking a Struct
+* Function Entry
+* Self
+
+<a name="3.3.4"></a>
+<a name="bp-graphs-funcs-description"></a>
+#### 3.3.4 All Public Functions Should Have A Description
+
+This rule applies more to public facing or marketplace blueprints, so that others can more easily navigate and consume your blueprint API.
+
+Simply, any function that has an access specificer of Public should have its description filled out. 
+
+<a name="3.3.5"></a>
+<a name="bp-graphs-funcs-plugin-category"></a>
+#### 3.3.5 All Custom Static Plugin `BlueprintCallable` Functions Must Be Categorized By Plugin Name
+
+If your project includes a plugin that defines `static` `BlueprintCallable` functions, they should have their category set to the plugin's name or a subset category of the plugin's name.
+
+For example, `Zed Camera Interface` or `Zed Camera Interface | Image Capturing`.
+
+<a name="3.4"></a>
+<a name="bp-graphs"></a>
+### 3.4 Blueprint Graphs
+
+This section covers things that apply to all Blueprint graphs.
+
+<a name="3.4.1"></a>
+<a name="bp-graphs-spaghetti"></a>
+#### 3.4.1 No Spaghetti
+
+Wires should have clear beginnings and ends. You should never have to mentally untangle wires to make sense of a graph. Many of the following sections are dedicated to reducing spaghetti.
+
+<a name="3.4.2"></a>
+<a name="bp-graphs-align-wires"></a>
+#### 3.4.2 Align Wires Not Nodes
+
+Always align wires, not nodes. You can't always control the size and pin location on a node, but you can always control the location of a node and thus control the wires. Straight wires provide clear linear flow. Wiggly wires wear wits wickedly. You can straighten wires by using the Straighten Connections command with BP nodes selected. Hotkey: Q
+
+Good example: The tops of the nodes are staggered to keep a perfectly straight white exec line.
+![Aligned By Wires](https://github.com/allar/ue4-style-guide/raw/master/images/bp-graphs-align-wires-good.png "Aligned By Wires")
+
+Bad Example: The tops of the nodes are aligned creating a wiggly white exec line.
+![Bad](https://github.com/allar/ue4-style-guide/raw/master/images/bp-graphs-align-wires-bad.png "Wiggly")
+
+Acceptable Example: Certain nodes might not cooperate no matter how you use the alignment tools. In this situation, try to minimize the wiggle by bringing the node in closer.
+![Acceptable](https://github.com/allar/ue4-style-guide/raw/master/images/bp-graphs-align-wires-acceptable.png "Acceptable")
+
+<a name="3.4.3"></a>
+<a name="bp-graphs-exec-first-class"></a>
+#### 3.4.3 White Exec Lines Are Top Priority
+
+If you ever have to decide between straightening a linear white exec line or straightening data lines of some kind, always straighten the white exec line.
+
+<a name="3.4.4"></a>
+<a name="bp-graphs-block-comments"></a>
+#### 3.4.4 Graphs Should Be Reasonably Commented
+
+Blocks of nodes should be wrapped in comments that describe their higher-level behavior. While every function should be well named so that each individual node is easily readable and understandable, groups of nodes contributing to a purpose should have their purpose described in a comment block. If a function does not have many blocks of nodes and its clear that the nodes are serving a direct purpose in the function's goal, then they do not need to be commented as the function name and  description should suffice.
+
+<a name="3.4.5"></a>
+<a name="bp-graphs-cast-error-handling"></a>
+#### 3.4.5 Graphs Should Handle Casting Errors Where Appropriate
+
+If a function or event assumes that a cast always succeeds, it should appropriately report a failure in logic if the cast fails. This lets others know why something that is 'supposed to work' doesn't. A function should also attempt a graceful recover after a failed cast if it's known that the reference being casted could ever fail to be casted.
+
+This does not mean every cast node should have its failure handled. In many cases, especially events regarding things like collisions, it is expected that execution flow terminates on a failed cast quietly.
+
+<a name="3.4.6"></a>
+<a name="bp-graphs-dangling-nodes"></a>
+#### 3.4.6 Graphs Should Not Have Any Dangling / Loose / Dead Nodes
+
+All nodes in all blueprint graphs must have a purpose. You should not leave dangling blueprint nodes around that have no purpose or are not executed.
 
 **[⬆ Back to Top](#table-of-contents)**
-<a name="anc"></a>
+
+
 <a name="4"></a>
+<a name="Static Meshes"></a>
+<a name="s"></a>
+## 4. Static Meshes
 
-## 4. Asset Naming Conventions
-Naming conventions should be treated as law. A project that conforms to a naming convention is able to have its assets managed, searched, parsed, and maintained with incredible ease.
+This section will focus on Static Mesh assets and their internals.
 
-Most things are prefixed with the prefix generally being an acronym of the asset type followed by an underscore.
-
-**Assets use [PascalCase](#cases)**
-
-<a name="base-asset-name"></a>
-<a name="4.1"></a>
-### 4.1 Base Asset Name - `Prefix_BaseAssetName_Variant_Suffix`
-All assets should have a _Base Asset Name_. A Base Asset Name represents a logical grouping of related assets. Any asset that is part of this logical group 
-should follow the the standard of  `Prefix_BaseAssetName_Variant_Suffix`.
-
-Keeping the pattern `Prefix_BaseAssetName_Variant_Suffix` in mind and using common sense is generally enough to warrant good asset names. Here are some detailed rules regarding each element.
-
-`Prefix` and `Suffix` are to be determined by the asset type through the following [Asset Name Modifier](#asset-name-modifiers) tables.
-
-`BaseAssetName` should be determined by short and easily recognizable name related to the context of this group of assets. For example, if you had a character named Bob, all of Bob's assets would have the `BaseAssetName` of `Bob`.
-
-For unique and specific variations of assets, `Variant` is either a short and easily recognizable name that represents logical grouping of assets that are a subset of an asset's base name. For example, if Bob had multiple skins these skins should still use `Bob` as the `BaseAssetName` but include a recognizable `Variant`. An 'Evil' skin would be referred to as `Bob_Evil` and a 'Retro' skin would be referred to as `Bob_Retro`.
-
-For unique but generic variations of assets, `Variant` is a two digit number starting at `01`. For example, if you have an environment artist generating nondescript rocks, they would be named `Rock_01`, `Rock_02`, `Rock_03`, etc. Except for rare exceptions, you should never require a three digit variant number. If you have more than 100 assets, you should consider organizing them with different base names or using multiple variant names.
-
-Depending on how your asset variants are made, you can chain together variant names. For example, if you are creating flooring assets for an Arch Viz project you should use the base name `Flooring` with chained variants such as `Flooring_Marble_01`, `Flooring_Maple_01`, `Flooring_Tile_Squares_01`.
-
-<a name="1.1-examples"></a>
-#### Examples
-
-##### Character
-
-| Asset Type               | Asset Name   |
-| ------------------------ | ------------ |
-| Skeletal Mesh            | SK_Bob       |
-| Material                 | M_Bob        |
-| Texture (Diffuse/Albedo) | T_Bob_D      |
-| Texture (Normal)         | T_Bob_N      |
-| Texture (Evil Diffuse)   | T_Bob_Evil_D |
-
-##### Prop
-
-| Asset Type               | Asset Name   |
-| ------------------------ | ------------ |
-| Static Mesh (01)         | SM_Rock_01   |
-| Static Mesh (02)         | SM_Rock_02   |
-| Static Mesh (03)         | SM_Rock_03   |
-| Material                 | M_Rock       |
-| Material Instance (Snow) | MI_Rock_Snow |
-
-<a name="asset-name-modifiers"></a>
-### 4.2 Asset Name Modifiers
-
-When naming an asset use these tables to determine the prefix and suffix to use with an asset's [Base Asset Name](#base-asset-name).
-
-#### Sections
-
-> 4.2.1 [Most Common](#anc-common)
-
-> 4.2.2 [Animations](#anc-animations)
-
-> 4.2.3 [Artificial Intelligence](#anc-ai)
-
-> 4.2.4 [Prefabs](#anc-prefab)
-
-> 4.2.5 [Materials](#anc-materials)
-
-> 4.2.6 [Textures](#anc-textures)
-
-> 4.2.7 [Miscellaneous](#anc-misc)
-
-> 4.2.8 [Physics](#anc-physics)
-
-> 4.2.9 [Audio](#anc-audio)
-
-> 4.2.10 [User Interface](#anc-ui)
-
-> 4.2.11 [Effects](#anc-effects)
-
-<a name="anc-common"></a>
-#### Most Common
-
-| Asset Type              | Prefix     | Suffix     | Notes                            |
-| ----------------------- | ---------- | ---------- | -------------------------------- |
-| Level / Scene           |  *          |            | [Should be in a folder called Levels.](#levels) e.g. `Levels/A4_C17_Parking_Garage.unity` |
-| Level (Persistent)      |            | _P         |                                  |
-| Level (Audio)           |            | _Audio     |                                  |
-| Level (Lighting)        |            | _Lighting  |                                  |
-| Level (Geometry)        |            | _Geo       |                                  |
-| Level (Gameplay)        |            | _Gameplay  |                                  |
-| Prefab                  |        |            |                                  |
-| Material                | M_         |            |                                  |
-| Static Mesh             | SM_       |            |                                  |
-| Skeletal Mesh           | SK_       |            |                                  |
-| Texture                 | T_         | _?         | See [Textures](#anc-textures)    |
-| Particle System         | PS_       |            |                                  |
-
-<a name="anc-models"></a>
-
-#### 4.2.1a 3D Models (FBX Files)
-
-PascalCase
-
-| Asset Type    | Prefix | Suffix | Notes |
-| ------------- | ------ | ------ | ----- |
-| Characters    | CH_    |        |       |
-| Vehicles      | VH_    |        |       |
-| Weapons       | WP_    |        |       |
-| Static Mesh   | SM_    |        |       |
-| Skeletal Mesh | SK_    |        |       |
-| Skeleton      | SKEL_  |        |       |
-| Rig           | RIG_   |        |       |
-
-#### 4.2.1b 3d Models (3ds Max)
-
-All meshes in 3ds Max are lowercase to differentiate them from their FBX export.
-
-| Asset Type    | Prefix | Suffix      | Notes                                   |
-| ------------- | ------ | ----------- | --------------------------------------- |
-| Mesh          |        | _mesh_lod0* | Only use LOD suffix if model uses LOD's |
-| Mesh Collider |        | _collider   |                                         |
-
-<a name="anc-animations"></a>
-
-#### 4.2.2 Animations 
-| Asset Type           | Prefix | Suffix | Notes |
-| -------------------- | ------ | ------ | ----- |
-| Animation Clip       | A_     |        |       |
-| Animation Controller | AC_    |        |       |
-| Avatar Mask          | AM_    |        |       |
-| Morph Target         | MT_    |        |       |
-
-<a name="anc-ai"></a>
-#### 4.2.3 Artificial Intelligence
-
-| Asset Type              | Prefix     | Suffix     | Notes                            |
-| ----------------------- | ---------- | ---------- | -------------------------------- |
-| AI Controller           | AIC_     |            |                                  |
-| Behavior Tree           | BT_      |            |                                  |
-| Blackboard              | BB_       |            |                                  |
-| Decorator               | BTDecorator_ |          |                                  |
-| Service                 | BTService_ |            |                                  |
-| Task                    | BTTask_  |            |                                  |
-| Environment Query       | EQS_     |            |                                  |
-| EnvQueryContext         | EQS_     | Context    |                                  |
-
-<a name="anc-prefab"></a>
-#### 4.2.4 Prefabs
-
-| Asset Type              | Prefix     | Suffix     | Notes                            |
-| ----------------------- | ---------- | ---------- | -------------------------------- |
-| Prefab         |        |            |                                  |
-| Prefab Instance         | I       |            |                                  |
-| Scriptable Object       |     |        | Assigned "Blueprint" label in Editor |
-
-<a name="anc-materials"></a>
-
-#### 4.2.5 Materials
-| Asset Type        | Prefix | Suffix | Notes |
-| ----------------- | ------ | ------ | ----- |
-| Material          | M_     |        |       |
-| Material Instance | MI_    |        |       |
-| Physical Material | PM_    |        |       |
-
-<a name="anc-textures"></a>
-
-#### 4.2.6 Textures
-| Asset Type              | Prefix     | Suffix     | Notes                            |
-| ----------------------- | ---------- | ---------- | -------------------------------- |
-| Texture                 | T_         |            |                                  |
-| Texture (Diffuse/Albedo/Base Color)| T_ | _D      |                                  |
-| Texture (Normal)        | T_         | _N         |                                  |
-| Texture (Roughness)     | T_         | _R         |                                  |
-| Texture (Alpha/Opacity) | T_         | _A         |                                  |
-| Texture (Ambient Occlusion) | T_     | _AO      |                                  |
-| Texture (Bump)          | T_         | _B         |                                  |
-| Texture (Emissive)      | T_         | _E         |                                  |
-| Texture (Mask)          | T_         | _M         |                                  |
-| Texture (Specular)      | T_         | _S         |                                  |
-| Texture (Packed)        | T_         | _*         | See notes below about [packing](#anc-textures-packing). |
-| Texture Cube            | TC_       |            |                                  |
-| Media Texture           | MT_       |            |                                  |
-| Render Target           | RT_       |            |                                  |
-| Cube Render Target      | RTC_     |            |                                  |
-| Texture Light Profile   | TLP_     |            |                                  |
-
-<a name="anc-textures-packing"></a>
-
-#### 4.2.6.1 Texture Packing
-It is common practice to pack multiple layers of texture data into one texture. An example of this is packing Emissive, Roughness, Ambient Occlusion together as the Red, Green, and Blue channels of a texture respectively. To determine the suffix, simply stack the given suffix letters from above together, e.g. `_ERO`.
-
-> It is generally acceptable to include an Alpha/Opacity layer in your Diffuse/Albedo's alpha channel and as this is common practice, adding `A` to the `_D` suffix is optional.
-
-Packing 4 channels of data into a texture (RGBA) is not recommended except for an Alpha/Opacity mask in the Diffuse/Albedo's alpha channel as a texture with an alpha channel incurs more overhead than one without.
-<a name="anc-misc"></a>
-
-#### 4.2.7 Miscellaneous
-
-| Asset Type                      | Prefix | Suffix | Notes |
-| ------------------------------- | ------ | ------ | ----- |
-| Universal Render Pipeline Asset | URP_   |        |       |
-| Post Process Volume Profile     | PP_    |        |       |
-| User Interface                  | UI_    |        |       |
-
-<a name="anc-physics"></a>
-#### 4.2.8 Physics
-
-| Asset Type        | Prefix | Suffix | Notes |
-| ----------------- | ------ | ------ | ----- |
-| Physical Material | PM_    |        |       |
-
-<a name="anc-audio"></a>
-
-#### 4.2.9 Audio
-
-| Asset Type     | Prefix | Suffix | Notes                                                        |
-| -------------- | ------ | ------ | ------------------------------------------------------------ |
-| Audio Clip     | A_     |        |                                                              |
-| Audio Mixer    | MIX_   |        |                                                              |
-| Dialogue Voice | DV_    |        |                                                              |
-| Audio Class    |        |        | No prefix/suffix. Should be put in a folder called AudioClasses |
-
-<a name="anc-ui"></a>
-#### 4.2.10 User Interface
-| Asset Type       | Prefix | Suffix | Notes |
-| ---------------- | ------ | ------ | ----- |
-| Font             | Font_  |        |       |
-| Texture (Sprite) | T_     | _GUI   |       |
-
-<a name="anc-effects"></a>
-#### 4.2.11 Effects
-| Asset Type      | Prefix | Suffix | Notes |
-| --------------- | ------ | ------ | ----- |
-| Particle System | PS_    |        |       |
-**[⬆ Back to Top](#table-of-contents)**
-
-<a name="asset-workflows"></a>
-
-## 5. Asset Workflows
-
-This section describes best practices for creating and importing assets usable in Unity.
-
-<a name="toc"></a>
 ### Sections
 
-> 5.1 [Unity Asset Import Settings](#unityimport)
->
-> 5.2 [3ds Max](#3dsmax)
->
-> 5.3 [Textures](#textures)
->
-> 5.4 [Audio](#audio)
+> 4.1 [UVs](#s-uvs)
 
-<a name="unityimport"></a>
+> 4.2 [LODs](#s-lods)
 
-### 5.1 Unity Asset Import Settings
+> 4.3 [Modular Socketless Snapping](#s-modular-snapping)
 
-Unity's [AssetPostprocessor](https://docs.unity3d.com/ScriptReference/AssetPostprocessor.html) lets you hook into the import pipeline and run scripts prior to or after importing assets. This allows you to enforce import settings when assets are first imported into the project. For example textures that end with `_N` can be marked as a Normal Map on import.
+> 4.4 [Must Have Collision](#s-collision)
 
-Example guide for Import Settings:
+> 4.5 [Correct Scale](#s-scaled)
 
-https://github.com/justinwasilenko/Unity-AssetPostProcessor
+<a name="4.1"></a>
+<a name="s-uvs"></a>
+### 4.1 Static Mesh UVs
 
-<a name="3dsmax"></a>
-### 5.2 3ds Max
+If Linter is reporting bad UVs and you can't seem to track it down, open the resulting `.log` file in your project's `Saved/Logs` folder for exact details as to why it's failing. I am hoping to include these messages in the Lint report in the future.
 
-Unity guide on importing from 3ds Max:
+<a name="4.1.1"></a>
+<a name="s-uvs-no-missing"></a>
+#### 4.1.1 All Meshes Must Have UVs
 
-https://docs.unity3d.com/2017.4/Documentation/Manual/HOWTO-ImportObjectMax.html
+Pretty simple. All meshes, regardless how they are to be used, should not be missing UVs.
 
-Unity tutorial on the FBX Exporter Package for FBX roundtrip:
+<a name="4.1.2"></a>
+<a name="s-uvs-no-overlapping"></a>
+#### 4.1.2 All Meshes Must Not Have Overlapping UVs for Lightmaps
 
-https://learn.unity.com/project/3ds-max-to-unity-pipeline
+Pretty simple. All meshes, regardless how they are to be used, should have valid non-overlapping UVs.
 
-#### Setting up 3ds Max
+<a name="4.2"></a>
+<a name="s-lods"></a>
+### 4.2 LODs Should Be Set Up Correctly
 
-Unity uses 1 unit = 1 meter. Setup 3ds Max to use Meters by going to ```Customize/Units Setup/System Unit Setup``` and set to 1 Unit = 1 Meter. Using the correct scale is very important for correct Physics / GI / and VR interaction.
+This is a subjective check on a per-project basis, but as a general rule any mesh that can be seen at varying distances should have proper LODs.
 
-Animation frame rate in 3ds Max should be set to 30fps. The ```Time Configuration``` dialog box has 3ds Max's FPS settings
+<a name="4.3"></a>
+<a name="s-modular-snapping"></a>
+### 4.3 Modular Socketless Assets Should Snap To The Grid Cleanly
 
-##### Working with Small Objects
+This is a subjective check on a per-asset basis, however any modular socketless assets should snap together cleanly based on the project's grid settings.
 
-* Set ```Customize > Customize User Interface > Mouse Wheel Zoom Increment``` to 0.1m to stop over zooming
+It is up to the project whether to snap based on a power of 2 grid or on a base 10 grid. However if you are authoring modular socketless assets for the marketplace, Epic's requirement is that they snap cleanly when the grid is set to 10 units or bigger.
 
-* Turn on Viewport Clipping and set the slider on the side of the viewport to be able to zoom in on small meshes. (https://knowledge.autodesk.com/support/3ds-max/learn-explore/caas/sfdcarticles/sfdcarticles/Viewport-Clipping.html)
+<a name="4.4"></a>
+<a name="s-collision"></a>
+### 4.4 All Meshes Must Have Collision
 
-#### Modeling in 3ds Max
+Regardless of whether an asset is going to be used for collision in a level, all meshes should have proper collision defined. This helps the engine with things such as bounds calculations, occlusion, and lighting. Collision should also be well-formed to the asset.
 
-* Follow the [asset naming convention](#anc-models)
-* Avoid super long thin triangles (Speeds up tile based renderers & helps with proper GI baking)
-* Use Area and Angle Weighted Mesh Normals (Unity Import Setting or Create in 3ds Max)
+<a name="4.5"></a>
+<a name="s-scaled"></a>
+### 4.5 All Meshes Should Be Scaled Correctly
 
-#### Exporting from 3ds Max into Unity
-
-##### Export Settings:
-
-- Triangulate On
-- Tangents and Binormals Off
-- Smoothing Groups On
-- Preserve edge orientation On
-- Units - Automatic Off / Scene Units converted to Meters
-- Axis Conversion Z-up
-
-Models created in 3ds Max use a different coordinate system then Unity. Models need to have their pivot point rotated +90 degrees on the X axis to import into Unity correctly.
-
-To do this quickly, open the MaxScript editor, paste this code and select and drag this code on to a Toolbar in 3ds Max to create a button that will run this script. It applies a Xform modifier to rotate the pivot before exporting.
-
-```
-fn RotateCreationPivot obj rot =
-(
-select obj
-modPanel.addModToSelection (XForm ()) ui:on
-obj.modifiers[#XForm].gizmo.rotation += rot as quat
-rotate obj (inverse rot as quat)
-)
-RotateCreationPivot $ (eulerToQuat(eulerAngles 90 0 0))
-```
-
-
-Script to rotate all objects in 3ds Max scene for export
-
-```
-(
-    mapped fn ProcessObjectsForUnity node =
-    (
-        resetxform node
-        tm = rotatexmatrix 90
-        tm.row4 = node.pos
-        node.transform = tm
-        node.objectoffsetrot = eulerangles -90 0 0
-    )
-    
-    ProcessObjectsForUnity geometry
-)
-```
-
-* Batch Exporter for 3ds Max (http://www.strichnet.com/improving-the-fbx-workflow-between-3ds-max-and-unity3d/)
-
-##### Exporting CAT Animation to FBX
-
-Bind normal bones to the CAT rig for use in skinning and exporting
-
-###### Bind Pose
-
-Set Motion Panel/Layer Manager/"Setup/Animation Mode" Toggle to ```Red```
-Select only the bones and the mesh you wish to export
-Export naming: ModelName.FBX
-
-###### Animation
-
-Set Motion Panel/Layer Manager/"Setup/Animation Mode" to ```Green```
-Select ONLY the bones required in your hierarchy (These should match the exact same bones used for Bind Pose), don't include the mesh.
-Export naming: ModelName@AnimationName.FBX
-The @ symbol is a special Unity naming convention allowing the animation to be bound to the Human.fbx in the Unity editor
-
-#### Importing from 3ds Max into Unity
-
-If importing only animation or bones from a FBX: 
-
-* Set ```Preserve Hierarchy Model``` import option to ```True```
-* Set ```Rig > Avatar Definition``` to ```Copy From Other Avatar```
-
-MaxListener Window, set width and height of selected bones, maybe objects too?
-$.width = 0.01
-$.height = 0.01
+This is a subjective check on a per-project basis, however all assets should be scaled correctly to their project. Level designers or blueprint authors should not have to tweak the scale of meshes to get them to confirm in the editor. Scaling meshes in the engine should be treated as a scale override, not a scale correction.
 
 **[⬆ Back to Top](#table-of-contents)**
 
+
+<a name="5"></a>
+<a name="Niagara"></a>
+<a name="ng"></a>
+## 5. Niagara
+
+This section will focus on Niagara assets and their internals.
+
+### Sections
+
+> 5.1 [Naming Rules](#ng-rules)
+
+<a name="5.1"></a>
+<a name="ng-rules"></a>
+### 5.1 No Spaces, Ever
+
+As mentioned in [00.1 Forbidden Identifiers](#00), spaces and all white space characters are forbidden in identifiers. This is especially true for Niagara systems as it makes working with things significantly harder if not impossible when working with HLSL or other means of scripting within Niagara and trying to reference an identifier.
+
+(Original Contribution by [@dunenkoff](https://github.com/Allar/ue5-style-guide/issues/58))
+
+
+**[⬆ Back to Top](#table-of-contents)**
+
+
+<a name="6"></a>
+<a name="Levels"></a>
+<a name="levels"></a>
+## 6. Levels / Maps
+
+[See Terminology Note](#terms-level-map) regarding "levels" vs "maps".
+
+This section will focus on Level assets and their internals.
+
+### Sections
+
+> 6.1 [No Errors Or Warnings](#levels-no-errors-or-warnings)
+
+> 6.2 [Lighting Should Be Built](#levels-lighting-should-be-built)
+
+> 6.3 [No Player Visible Z Fighting](#evels-no-visible-z-fighting)
+
+> 6.4 [Marketplace Specific Rules](#evels-levels-mp-rules)
+
+<a name="6.1"></a>
+<a name="levels-no-errors-or-warnings"></a>
+### 6.1 No Errors Or Warnings
+
+All levels should load with zero errors or warnings. If a level loads with any errors or warnings, they should be fixed immediately to prevent cascading issues.
+
+You can run a map check on an open level in the editor by using the console command "map check".
+
+Please note: Linter is even more strict on this than the editor is currently, and will catch load errors that the editor will resolve on its own.
+
+<a name="6.2"></a>
+<a name="levels-lighting-should-be-built"></a>
+### 6.2 Lighting Should Be Built
+
+It is normal during development for levels to occasionally not have lighting built. When doing a test/internal/shipping build or any build that is to be distributed however, lighting should always be built.
+
+<a name="6.3"></a>
+<a name="levels-no-visible-z-fighting"></a>
+### 6.3 No Player Visible Z Fighting
+
+Levels should not have any [z-fighting](https://en.wikipedia.org/wiki/Z-fighting) in all areas visible to the player. 
+
+<a name="6.4"></a>
+<a name="levels-mp-rules"></a>
+### 6.4 Marketplace Specific Rules
+
+If a project is to be sold on the UE4 Marketplace, it must follow these rules.
+
+<a name="6.4.1"></a>
+<a name="levels-mp-rules-overview"></a>
+### 6.4.1 Overview Level
+
+If your project contains assets that should be visualized or demoed, you must have a map within your project that contains the name "Overview".
+
+This overview map, if it is visualizing assets, should be set up according to [Epic's guidelines](http://help.epicgames.com/customer/en/portal/articles/2592186-marketplace-submission-guidelines-preparing-your-assets#Required%20Levels%20and%20Maps).
+
+For example, `InteractionComponent_Overview`.
+
+<a name="6.4.2"></a>
+<a name="levels-mp-rules-demo"></a>
+### 6.4.2 Demo Level
+
+If your project contains assets that should be demoed or come with some sort of tutorial, you must have a map within your project that contains the name "Demo". This level should also contain documentation within it in some form that illustrates how to use your project. See Epic's Content Examples project for good examples on how to do this.
+
+If your project is a gameplay mechanic or other form of system as opposed to an art pack, this can be the same as your "Overview" map.
+
+For example, `InteractionComponent_Overview_Demo`, `ExplosionKit_Demo`.
+
+**[⬆ Back to Top](#table-of-contents)**
+
+
+<a name="7"></a>
 <a name="textures"></a>
-### 5.3 Textures
+## 7. Textures
 
-* Textures follow the [naming convention](#anc-textures) found above. 
-* They are a power of two (For example, 512 x 512 or 256 x 1024).
-* Use Texture Atlases wherever possible.
-* 3D software should point to the Unity project textures for consistency when you save or export.
-* It is better to resize the texture in Photoshop then to use Unity’s compression options when the in game texture resolution is already known. This reduces the file size and import time of the texture into Unity.
-* When working with a high-resolution source PSD outside your Unity project use the same name for both the high-resolution and the imported Unity file. This allows quick iteration when swapping between the 2 textures.
+This section will focus on Texture assets and their internals.
 
-More information for importing textures can be found here: [https://docs.unity3d.com/Manual/ImportingTextures.html](https://docs.unity3d.com/Manual/ImportingTextures.html)
+### Sections
 
-Textures requiring the use of a Alpha channel should follow this guide: [https://docs.unity3d.com/Manual/HOWTO-alphamaps.html](https://docs.unity3d.com/Manual/HOWTO-alphamaps.html)
+> 7.1 [Dimensions Are Powers of 2](#textures-dimension)
 
-##### Texture File Format
+> 7.2 [Texture Density Should Be Uniform](#textures-dimension)
 
-All textures should be of the .PSD format. No layers should be included and only one Alpha channel in the imported file.
+> 7.3 [Textures Should Be No Bigger than 8192](#textures-max-size)
+
+> 7.4 [Correct Texture Groups](#textures-textures-group)
+
+<a name="7.1"></a>
+<a name="textures-dimensions"></a>
+### 7.1 Dimensions Are Powers of 2
+
+All textures, except for UI textures, must have its dimensions in multiples of powers of 2. Textures do not have to be square.
+
+For example, `128x512`, `1024x1024`, `2048x1024`, `1024x2048`, `1x512`.
+
+<a name="7.2"></a>
+<a name="textures-density"></a>
+### 7.2 Texture Density Should Be Uniform
+
+All textures should be of a size appropriate for their standard use case. Appropriate texture density varies from project to project, but all textures within that project should have a consistent density.
+
+For example, if a project's texture density is 8 pixel per 1 unit, a texture that is meant to be applied to a 100x100 unit cube should be 1024x1024, as that is the closest power of 2 that matches the project's texture density. 
+
+<a name="7.3"></a>
+<a name="textures-max-size"></a>
+### 7.3 Textures Should Be No Bigger than 8192
+
+No texture should have a dimension that exceeds 8192 in size, unless you have a very explicit reason to do so. Often, using a texture this big is simply just a waste of resources.
+
+<a name="7.4"></a>
+<a name="textures-group"></a>
+### 7.4 Textures Should Be Grouped Correctly
+
+Every texture has a Texture Group property used for LODing, and this should be set correctly based on its use. For example, all UI textures should belong in the UI texture group.
 
 **[⬆ Back to Top](#table-of-contents)**
 
-<a name="audio"></a>
-### 5.4 Audio
 
-Only import uncompressed audio files in to Unity using WAV or AIFF formats.
+## Major Contributors
 
-Great guide on [Unity Audio Import Optimization](https://www.gamasutra.com/blogs/ZanderHulme/20190107/333794/Unity_Audio_Import_Optimisation__getting_more_BAM_for_your_RAM.php)
+* [Michael Allar](http://allarsblog.com): [GitHub](https://github.com/Allar), [Twitter](https://twitter.com/michaelallar)
 
 **[⬆ Back to Top](#table-of-contents)**
