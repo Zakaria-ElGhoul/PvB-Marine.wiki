@@ -484,6 +484,11 @@ There are multiple ways to lay out the content of a UE4 project. In this style, 
             |   |-- DesertEagle
             |   |-- RocketPistol
             |-- Rifles
+        |-- Blueprints
+            |-- Blueprint class
+                |-- Character blueprint
+                |-- Level blueprint
+            |-- Widget Blueprints
 </pre>
 
 The reasons for this structure are listed in the following sub-sections.
