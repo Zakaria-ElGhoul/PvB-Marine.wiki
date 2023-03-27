@@ -1,7 +1,7 @@
 Zet hier de notulen van alle:
 
 * Sprint planningen
-* Sprint refinements hebben we online gedaan via https://www.scrumpoker-online.org/en/ de estimates staan bij de user stories op de trello
+* Sprint refinements 
 * Daily scrums
 * Sprint Reviews
 * Sprint Retrospectives
