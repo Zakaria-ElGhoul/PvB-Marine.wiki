@@ -1,19 +1,10 @@
 # Functioneel ontwerp
 
-We hebben besloten om onze game in AR te maken om meer immersion met de wandelroute te creëren.
+We hebben besloten om onze game in Unreal Engine te maken vanwege de preferentie van de developers en artists.
 
-Ons concept nu: Bas de Boswachtbeer heeft trek en zin in soep. Tijdens de route krijg je als speler een notificatie op je telefoon, bijvoorbeeld dat er een ree in de buurt is. Met AR kan je de ree zoeken en erop klikken. Zodra je op de ree klikt, komt er een mini game op je scherm. Als je deze hebt afgerond kan je weer verder langs de route.  Nadat je de minigame hebt afgerond krijg je een ingredient voor de soep. Aan het einde van de route kan je alle ingredienten samenvoegen tot een soep (er komt dan een animatie in je scherm). Deze soep eet bas de boswachtbeer op.
+Ons concept nu: Een turn-based kaartspel waarin je de vijanden met een strategische manier moet verslaan. Dat doe je met behulp van de kaarten. Deze kaarten kunnen je schepen helen of de vijanden beschadigen. Ook kunenn ze misschien speciale aanvallen met behulp van kaarten. De speler begint met een X aantal kaarten en kan 1 kaart geven aan 1 schip van jouw vloot. De speler kan dan kiezen welke schip hij wilt aanvallen van de vijand. 
 
+De speler en de vijand hebben beide een vloot van 3 schepen. 
 
-Minigame ideeen:
--    Rennen. Voorbeeld: notificatie dat de edelhert zo snel kan rennen, kan jij dat ook?       gelinkt aan: edelhert
--    Dier of objecten zoeken door mist. Veluwe vaak mistig                                                            gelinkt aan: vos
--    Puzzel met puzzelstukjes                                                                                                                   gelinkt aan: ree
--    Perspectief puzzel, redelijk makkelijk                                                                                            gelinkt aan: moeflon
--    Zoek op de grond voor eten voor het zwijn                                                                                   gelinkt aan: zwijn
-
-Vast gesteld:
-Bas de boswachtbeer wordt de mascotte.
-Aan het einde kan het kind ook een sticker krijgen van bas de boswachtbeer. 
 
 [Game Design Document](https://docs.google.com/document/d/1UF6lUmsBpcYwKJbqwP6O9RbYv70pfAcr4NR4TD6NO64/edit?usp=sharing)
