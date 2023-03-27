@@ -9,10 +9,6 @@ De naming van de branches moet zijn origin/feature#_NUMMER TRELLO KAART___Naam F
 * Voorbeeld branch name: origin/feature#16_turn_based_system
 
 
-Iedereen is verantwoordelijk om hun files te pushen. De pull request wordt gecheked door de Lead Programmer.
+Iedereen is verantwoordelijk om hun files te pushen. De pull request wordt gecheked door de Lead Programmer. Ook werken wij met pull requests. Deze worden goedgekeurd door de Lead Programmer.
 
-Wij werken met pull requests. Deze worden goedgekeurd door de Lead Programmer.
-
-Alles wordt gecommit, de standaard Unreal .gitignore zit is al goed. Als er bepaalde file types zijn en of grote files, dan worden die niet gepushed.
-
-Git LFS wordt gebruikt als er te grote files aanwezig zijn en als de files te groot zijn dan worden ze geadd in de .gitignore
+Alles wordt gecommit, de standaard Unreal .gitignore zit is al goed. Als er bepaalde file types zijn en of grote files, dan worden die niet gepushed. Git LFS wordt gebruikt als er te grote files aanwezig zijn en als de files te groot zijn dan worden ze geadd in de .gitignore
