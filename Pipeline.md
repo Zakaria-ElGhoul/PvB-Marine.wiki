@@ -49,3 +49,11 @@ De hiërarchie is overzichtelijk en de benamingen zijn correct. De 3D modellen w
 ## Bestanden structuur
 
 ![image](https://user-images.githubusercontent.com/43118035/225853811-848f9bca-9a7a-41a4-97f6-546e72712c2b.png)
+
+## Implementatie van Art
+De artists voegen hun art toe aan de git op art branch. Die wordt dan gemerged en toegevoegd aan de game. De implementatie wordt dan gedaan door de artist en de developer.
+
+## Art Quality Assurance
+De art wordt gechecked door 2 artists. Dit zijn:
+* **Isa Schulte (3D art)**
+* **Jesper Ceria (2D art)**
