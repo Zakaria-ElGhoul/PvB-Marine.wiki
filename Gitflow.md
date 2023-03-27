@@ -4,7 +4,7 @@ Wij maken een branch aan voor de feature waar je aan werkt. De feature wordt dan
 
 De naam van de commit en branches moeten duidelijk zijn. Daarmee bedoel ik dat de commit messages over de changes gaat  en branches moeten vernoemd worden naar de feature waar je aan werkt. Wij werken met features en als die feature klaar is dan kan hij gemerged worden in develop. De final version wordt dan bij releases gezet als een .exe of een .zip. Als er een conflict is dan wordt de Lead Programmer (Zaka) erbij gehaald en dan worden de conflicten opgelost.
 
-De naming van de branches moet zijn origin/feature#_NUMMER TRELLO KAART_ _ Naam Feature
+De naming van de branches moet zijn origin/feature#_NUMMER TRELLO KAART_ _ _Naam Feature_
 * Voorbeeld commit message: "Added a spline system."
 * Voorbeeld branch name: origin/feature#16_turn_based_system
 
