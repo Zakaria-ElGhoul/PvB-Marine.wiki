@@ -1,14 +1,14 @@
-#THEMA
+# THEMA
 De game speelt zich af op zee. Het doel van de game is om toekomstige marine personeel aan te trekken. De game is 3D en heeft een stylized artstyle.
 
 
-#Doelgroep
+# Doelgroep
 
 Leeftijdscategorie is rond 18 jaar.
 Toekomstige marine personeel, dus jongeren die nog kijken wat ze later willen worden. Deze groep houdt van actie en spanning, ze gamen zelf ook nog.
 
 
-#UserSkills
+# UserSkills
 
 De speler moet tactische beslissingen kunnen maken.
 Een basis begrip hebben van hoe games werken.
@@ -23,14 +23,14 @@ Als je wint wordt het scherm vervaagd en komt er “mission complete” te staan
 
  
 
-#Obstakels en uitdagingen
+# Obstakels en uitdagingen
 
 De taak van de speler is om de zo vijand efficiënt mogelijk te verslaan. Om dat te doen moet je tactische inzicht hebben en unieke oplossingen bedenken.
 
-#Core mechanics
+# Core mechanics
 
 De game is turn based, de speler laat zijn schepen aanvallen via de kaarten die hij op dat moment bezit. Als hij een gebied geklaard heeft dan gaat hij automatisch naar het volgende gebied.
 
-#Besturing
+# Besturing
 
 Als het op pc gespeeld wordt gaat het met de muis omdat je dan gemakkelijk kaarten kan kiezen.1
