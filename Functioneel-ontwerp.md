@@ -13,7 +13,7 @@ Toekomstige marine personeel, dus jongeren die nog kijken wat ze later willen wo
 De speler moet tactische beslissingen kunnen maken.
 Een basis begrip hebben van hoe games werken.
 
-#Gameplay
+# Gameplay
 
 Goal: De game is een turn based RPG waarin je aanvallen kan doen via kaarten. Het wordt een drie tegen drie gevecht waarin de marine telkens een gebied verder veroveren als ze de vijand verslagen hebben. Na een aantal gebieden komen moeten ze de eindbaas verslaan.
 
