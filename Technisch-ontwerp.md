@@ -2,30 +2,14 @@
 
 Je technisch design bestaat uit beschrijvende teksten en ondersteunende images, schetsen of (UML)diagrammen waarmee je de verschillende technische oplossingen uitlegt. Denk aan hoe je bijvoorbeeld zorgt dat je online multiplayer kunt spelen. Of welke wiskundige oplossing of algoritmes je gaat gebruiken voor complexe mechanics. Denk ook aan een releaseplan voor de klant (Hoe moet de klant straks de game uitrollen?)
 
-# Level System 
+# Kaarten systeem
 
-Als developers willen we een systeem waarmee we makkelijk levels / minigames kunnen aanmaken en switchen tussen minigames. Dit zodat we snel nieuwe minigames kunnen toevoegen en testen van specifieke minigames via bijvoorbeeld een hand-menu.
+De speler doet zijn zetten via kaarten, daarom willen we een systeem hebben waarin de developer gemakkelijk nieuwe kaarten kan aanmaken.
 
-Het systeem werkt via een MainScene waar alle required logica in zit. Elk level wordt addative geladen, in een minigame scene zitten scripts die overerven van de CompletableBehaviour, een completable behaviour heeft een Complete functie. Wanneer alle Completables af zijn wordt automatisch de volgende minigame geladen.
+Telkens als de speler aan de beurt is wordt zijn kaarten geschud, dat schudden wordt gedaan in een widget blueprint die de kaarten(ook een widget blueprint) allemaal waardes geeft via dataTables.
 
-Voor het makkelijke is er een SimpleCompletable.cs script, dit is de meest basic versie van een completable en kan wordt uitgevoerd via een reference of event action. Er is ook een MultiCompletable script dat hetzelfde werkt als de SimpleCompletable... echter moet deze meerdere keren gecomplete worden voordat hij klaar is.
-
-![image](https://user-images.githubusercontent.com/43118035/220626591-9640755b-3a52-4e02-a480-430ad19888b7.png)
-
-![image](https://user-images.githubusercontent.com/43118035/220626625-f7563977-9e74-4c85-9798-4bdc97d1640a.png)
-
-Voeg een nieuw level toe door een nieuw scene te maken met puur de required objects. Let op hier mag geen Camera in zitten!. wanneer je de scene hebt gemaakt voeg hem toe aan de buildscene's en zet zijn ID in de LevelManager.cs script dat te vinden is in de Main/Master scene.
-
-![image](https://user-images.githubusercontent.com/43118035/220626725-bdcd91a6-9460-4e17-9830-12f265c9824e.png)
-
-# Compass
-We wilden een kompas hebben zodat kinderen samen met hun ouders de route kunnen volgen. 
-
-De kompas werkt doormiddel van unity's ingebouwde kompas systeem, deze wordt door de twee commando's aangezet in de start functie. Als _startTracking op true staat, dan gaat de kompas naar het noorde wijzen. Hiervoor wordt de waarde nog via een smoothDampAngle gesmooth om de kompas realistischer te laten bewegen.
-
-![Screenshot (93)](https://user-images.githubusercontent.com/57196554/224997321-56c9cb51-9f5a-44e8-aa9f-1ec7745f1c03.png)
-
-De prefab van de kompas werkt uit zich zelf en heeft geen references nodig van buitenaf.
+Nadat de kaarten allemaal waardes hebben gekregen kan de speler ze op de vijandelijke schepen slepen om ze aan te vallen, of op hun eigen om ze te helen.
+De waardes van de kaarten worden doorgegeven via een payload. Als de speler weer aan de beurt is worden de kaarten weer geschud.
 
 # Mist minigame System 
 
