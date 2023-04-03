@@ -33,7 +33,7 @@ De taak van de speler is om de zo vijand efficiënt mogelijk te verslaan. Om dat
 
 **Turn based system:** De game is turn based, dat betekent dat als het de beurt van de speler is dan kan de tegenstander niet aanvallen. 
 
-**Card system:** Als het spel begint krijgen de speler en tegenstander 4 random kaarten en per beurt krijgen ze 1 kaart erbij. De speler en tegenstander laat zijn schepen aanvallen via de kaarten die hij op dat moment bezit.
+**Card system:** Als het spel begint krijgen de speler en tegenstander 4 random kaarten en per beurt krijgen ze 1 kaart erbij. De speler en tegenstander laat zijn schepen aanvallen via de kaarten die hij op dat moment bezit. Door een kaart te spelen klik je met je muis op een kaart in je hand en sleep je die op een van je boten. Als je de kaart boven een van je boten los laat dan zet je hem in. Je hebt vercshillende soorten kaart: kaarten om aan te vallen, te verdegigen en om te repareren. Als je een aanvallende kaart inzet doe je damage op een van de boten van de tegenstander dan gaat er health van de boot af die je aanvalt. Als je een verdedigende kaart inzet dan reduce je de damage die de volgende aanvaal op je vloot doet. Wanneer je een reparerende kaart inzet dan restore je health point op een van je boten.
 
 **Enemy wave system:** Je hebt meerdere gebieden die je moet veroveren. Als de speler een gebied verovert dan worden er meer vijandige boten ingezet om je tegen te houden. Als hij een gebied geklaard heeft dan gaat hij automatisch naar het volgende gebied.
 
