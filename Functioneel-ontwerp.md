@@ -11,29 +11,35 @@ Toekomstige marine personeel, dus jongeren die nog kijken wat ze later willen wo
 
 ## UserSkills
 
-De speler moet tactische beslissingen kunnen maken.
+De speler moet tactische beslissingen kunnen maken door middel van het managen van je bemanning waarmee je je kaarten kan spelen.
 Een basis begrip hebben van hoe games werken.
 
 
 ## Gameplay
 
-Goal: De game is een turn based RPG waarin je aanvallen kan doen via kaarten. Het wordt een drie tegen drie gevecht waarin de marine telkens een gebied verder veroveren als ze de vijand verslagen hebben. Na een aantal gebieden komen moeten ze de eindbaas verslaan.
+**Goal:** De game is een turn based RPG waarin je aanvallen kan doen via kaarten. Het wordt een drie tegen drie gevecht, de speler heeft 3 boten en de tegenstander heeft 3 boten, waarin de marine telkens een gebied verder verovert als ze de vijand verslagen hebben. Na een aantal gebieden verovert te hebben moeten ze de eindbaas verslaan. De tegenstander is een A.I. die door de computer word bestuurd.
 
-De game is een turn-based kaartspel waarin je de vijanden op een strategische manier moet verslaan, dat doe je met behulp van kaarten. Met deze kaarten kan je je eigen schepen helen of de schepen van de vijand beschadigen. De speler begint met een X aantal kaarten en kan één kaart geven aan één schip van jouw vloot. De speler kan dan kiezen welke schip hij wilt aanvallen van de vijand. Iedere kaart heeft een nummer met de hoeveelheid bemanning het kost, als de speler genoeg bemanning heeft. Per ronde komen er een x aantal bemanning weer bij.
+De game is een turn-based kaartspel waarin je de vijanden op een strategische manier moet verslaan, dat doe je met behulp van kaarten. Met deze kaarten kan je je eigen schepen verdedigen tegen de aanvallen van de tegenstander of de schepen van de vijand beschadigen. De speler begint met een X aantal kaarten en kan één kaart geven aan één schip van jouw vloot. De speler kan dan kiezen welk schip hij wilt aanvallen van de vijand. Het spelen van de kaarten op je boten kost een bepaald aantal bemanning per kaart. Per ronde komt er een x aantal bemanning weer bij.
 
-Als je wint wordt het scherm vervaagd en komt er “mission complete” te staan. Als de speler verliest wordt de scherm zwart en wit en komt er “mission failed te staan”.
- 
+**Win Condition:** De speler heeft gewonnen wanneer hij alle boten van de vijand heeft verslaan binnen de tijd. De speler verliest wanneer de tijd voorbij is of als de vijand jouw boten heeft verslagen.
+
 
 ## Obstakels en uitdagingen
 
-De taak van de speler is om de zo vijand efficiënt mogelijk te verslaan. Om dat te doen moet je tactische inzicht hebben en unieke oplossingen bedenken.
+De taak van de speler is om de zo vijand efficiënt mogelijk te verslaan. Om dat te doen moet je tactische inzicht hebben en unieke oplossingen bedenken. De uitdaging van het spel is om de vijand te verslaan door zo min mogelijk kaarten / beurten te gebruiken zodat je meer bemmaning red.
 
 
 ## Core mechanics
 
-De game is turn based, de speler laat zijn schepen aanvallen via de kaarten die hij op dat moment bezit. Als hij een gebied geklaard heeft dan gaat hij automatisch naar het volgende gebied.
+De game is turn based, dat betekent dat als het de beurt van de speler is dan kan de tegenstander niet aanvallen. Als het spel begint krijgen de speler en tegenstander 4 random kaarten en per beurt krijgen ze 1 kaart erbij. 
+
+Je hebt meerdere gebieden die je moet veroveren. Als de speler een gebied verovert dan worden er meer vijandige boten ingezet om je tegen te houden. De speler en tegenstander laat zijn schepen aanvallen via de kaarten die hij op dat moment bezit. Als hij een gebied geklaard heeft dan gaat hij automatisch naar het volgende gebied.
 
 
 ## Besturing
 
-Als het op pc gespeeld wordt gaat het met de muis omdat je dan gemakkelijk kaarten kan kiezen.1
+Als het op pc gespeeld wordt gaat het met de muis omdat je dan gemakkelijk kaarten kan kiezen. De speler dragged en dropped de kaarten op de boten waarmee hij wilt interacteren.
+
+![image](https://user-images.githubusercontent.com/43118035/229473438-44db7c18-9c40-413f-b008-58eed59643d8.png)
+
+
