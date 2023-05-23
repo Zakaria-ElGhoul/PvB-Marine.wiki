@@ -7,9 +7,9 @@ We verzamelen referentie en stellen een styleguide vast.
 <img width="837" alt="styleboard" src="https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/2a574136-71ec-4002-a44e-a3d94f445bdf">
 
 ![Kaarten_Concept_1](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/a75a51a5-87ef-4ec5-91a9-07040c61716d)
+
 ![image (6)](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/4b2086e8-b65e-4bf8-824f-1b3a27ed7ccb)
-![logo_board](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/b3945c58-807c-461c-a005-33fb7adf9253)
-![logo_board_colorscheme](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/55b625cb-39c2-4c49-a2e6-cf31855c7777)
+
 
 
 ## Production
@@ -26,8 +26,9 @@ Ons groepje is een perfecte verdeling tussen 2D en 3D art. Hierdoor maken we geb
 
 De 2D artists schetsen en werken deze schetsen uit. Ze leveren hun art op als PNG. Ze houden zich aan de stijl en kleurenschema’s die eerder zijn vastgesteld.
 
-![image](https://user-images.githubusercontent.com/43118035/225853525-4f6325f5-5079-487b-a752-9444d0addc4a.png)
- 
+![logo_board](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/b3945c58-807c-461c-a005-33fb7adf9253)
+![logo_board_colorscheme](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/55b625cb-39c2-4c49-a2e6-cf31855c7777) 
+
 ## Sculpten
 Sculpting wordt in Zbrush gedaan. De sculpts zijn niet te gedetailleerd en bestaan uit grote shapes om het gestileerde uiterlijk te behouden.
 
