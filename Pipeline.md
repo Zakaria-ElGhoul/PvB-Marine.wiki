@@ -41,6 +41,8 @@ De schaal van de modellen moeten x100 om de juiste schaal in Unreal te krijgen.
 Texturing doen we in 2k resolutie voor kleine objecten en voor grote objecten in 4k.
 We gebruiken de albedo map, roughness map, metallic map, normal map, ambient oclusion map en emmision maps waar nodig. Ook maken we gebruik van baked lighting. Kwa kleuren refereren we naar de kleurenschema’s die de 2D artists hebben gemaakt. Voor derest houden we het stijlbord aan. Ook wordt er gebruik gemaakt van bestaande smart materials die zijn gemaakt voor het project, om de efficientie te optimaliseren. 
 
+![image (6)](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/4b2086e8-b65e-4bf8-824f-1b3a27ed7ccb)
+
 ## Rigging en Animation
 Dit wordt gedaan in Autodesk Maya door de artist die het object ook heeft gemodelleerd. de framerate staat op 24x1.
 
