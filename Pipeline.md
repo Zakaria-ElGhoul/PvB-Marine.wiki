@@ -5,6 +5,7 @@ We kunnen terugvallen op de Game Design Document als er vragen zijn over het con
 We verzamelen referentie en stellen een styleguide vast.
 
 <img width="837" alt="styleboard" src="https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/2a574136-71ec-4002-a44e-a3d94f445bdf">
+
 ![Kaarten_Concept_1](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/a75a51a5-87ef-4ec5-91a9-07040c61716d)
 ![image (6)](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/4b2086e8-b65e-4bf8-824f-1b3a27ed7ccb)
 ![logo_board](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/b3945c58-807c-461c-a005-33fb7adf9253)
