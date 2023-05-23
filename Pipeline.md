@@ -6,8 +6,6 @@ We verzamelen referentie en stellen een styleguide vast.
 
 <img width="837" alt="styleboard" src="https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/2a574136-71ec-4002-a44e-a3d94f445bdf">
 
-![Kaarten_Concept_1](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/a75a51a5-87ef-4ec5-91a9-07040c61716d)
-
 
 
 ## Production
@@ -26,7 +24,7 @@ De 2D artists schetsen en werken deze schetsen uit. Ze leveren hun art op als PN
 
 ![logo_board](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/b3945c58-807c-461c-a005-33fb7adf9253)
 ![logo_board_colorscheme](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/55b625cb-39c2-4c49-a2e6-cf31855c7777) 
-
+![Kaarten_Concept_1](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/a75a51a5-87ef-4ec5-91a9-07040c61716d)
 ## Sculpten
 Sculpting wordt in Zbrush gedaan. De sculpts zijn niet te gedetailleerd en bestaan uit grote shapes om het gestileerde uiterlijk te behouden.
 
