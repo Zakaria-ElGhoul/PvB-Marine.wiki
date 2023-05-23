@@ -3,11 +3,13 @@
 We bespreken concepten die we hebben bedacht en kiezen hier één concept uit (of voegen meerdere concepten samen tot één concept). 
 We kunnen terugvallen op de Game Design Document als er vragen zijn over het concept van het spel.
 We verzamelen referentie en stellen een styleguide vast.
- 
-![image](https://user-images.githubusercontent.com/43118035/225853413-9d8ab041-5d10-4272-9d7d-c030fa86ef33.png)
 
-![image](https://user-images.githubusercontent.com/43118035/225853444-b9d9c312-a551-4bf9-842a-a96a867a783f.png) 
-![image](https://user-images.githubusercontent.com/43118035/225860775-bd8441c2-0e8b-4589-bdf0-5293453766f3.png)
+<img width="837" alt="styleboard" src="https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/2a574136-71ec-4002-a44e-a3d94f445bdf">
+![Kaarten_Concept_1](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/a75a51a5-87ef-4ec5-91a9-07040c61716d)
+![image (6)](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/4b2086e8-b65e-4bf8-824f-1b3a27ed7ccb)
+![logo_board](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/b3945c58-807c-461c-a005-33fb7adf9253)
+![logo_board_colorscheme](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/55b625cb-39c2-4c49-a2e6-cf31855c7777)
+
 
 ## Production
 Ons groepje is een perfecte verdeling tussen 2D en 3D art. Hierdoor maken we gebruik van de volgende software:
