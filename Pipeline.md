@@ -1,7 +1,7 @@
 # Pipeline document Hike & Play studios
 
 ## Pre-Production
-We bespreken concepten die we hebben bedacht en kiezen hier één concept uit (of voegen meerdere cocnepten samen tot één concept). 
+We bespreken concepten die we hebben bedacht en kiezen hier één concept uit (of voegen meerdere concepten samen tot één concept). 
 We kunnen terugvallen op de Game Design Document als er vragen zijn over het concept van het spel.
 We verzamelen referentie en stellen een styleguide vast.
  
@@ -27,19 +27,19 @@ De 2D artists schetsen en werken deze schetsen uit. Ze leveren hun art op als PN
 ![image](https://user-images.githubusercontent.com/43118035/225853525-4f6325f5-5079-487b-a752-9444d0addc4a.png)
  
 ## Sculpten
-Sculpting wordt in Zbrush gedaan. De sculpts zijn niet te gedetailleerd en bestaan uit grote shapes om het cartoon-achtige uiterlijk te behouden.
+Sculpting wordt in Zbrush gedaan. De sculpts zijn niet te gedetailleerd en bestaan uit grote shapes om het gestileerde uiterlijk te behouden.
 
 ## Modelleren
 De 3D artists maken blockouts en placeholders voor de programmeurs.
-De restrictie voor het aantal polygonen wat we gebruiken is: maximaal 2000 polygonen gebruiken in het spel.
-De schaal van de modellen moeten x100 om de juiste schaal in Unity te krijgen.
+De restrictie voor het aantal polygonen wat we gebruiken is: maximaal 10000 polygonen gebruiken voor grote objecten in het spel. 
+De schaal van de modellen moeten x100 om de juiste schaal in Unreal te krijgen.
 
 ## Texturen 
-Texturing doen we in 1024 x 1024 resolutie
-We gebruiken alleen de Albedo map met simpele gradients en een baked lighting eroverheen. Kwa kleuren refereren we naar de kleurenschema’s die de 2D artists hebben gemaakt. Voor derest houden we het stijlbord aan.
+Texturing doen we in 2k resolutie voor kleine objecten en voor grote objecten in 4k.
+We gebruiken de albedo map, roughness map, metallic map, normal map, ambient oclusion map en emmision maps waar nodig. Ook maken we gebruik van baked lighting. Kwa kleuren refereren we naar de kleurenschema’s die de 2D artists hebben gemaakt. Voor derest houden we het stijlbord aan.
 
 ## Rigging en Animation
-Dit wordt gedaan in Autodesk Maya door de artist die het object ook heeft gemodelleerd.
+Dit wordt gedaan in Autodesk Maya door de artist die het object ook heeft gemodelleerd. de framerate staat op 24x1.
 
 ## Export
 De hiërarchie is overzichtelijk en de benamingen zijn correct. De 3D modellen worden geëxporteerd als FBX bestand.
