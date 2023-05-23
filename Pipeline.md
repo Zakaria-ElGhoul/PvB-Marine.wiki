@@ -1,5 +1,4 @@
-# Pipeline document Hike & Play studios
-
+# Pipeline document Nautical Strike Studio's
 ## Pre-Production
 We bespreken concepten die we hebben bedacht en kiezen hier één concept uit (of voegen meerdere concepten samen tot één concept). 
 We kunnen terugvallen op de Game Design Document als er vragen zijn over het concept van het spel.
