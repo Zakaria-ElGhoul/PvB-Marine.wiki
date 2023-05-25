@@ -42,4 +42,4 @@ De ingebouwde water shader voldoet aan alle criteria die ik (Zaka) heb opgezet. 
 
 https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/e0c2d145-1a4d-4afa-a9a5-c79a499f3299
 
-[!image(https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/b5b69dd2-f84e-4232-b862-5d3a41f37b51)] https://blueprintue.com/render/vs0mdc-f/
+![image](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/8efec65c-d875-419a-8e07-bbf89e4c880d) https://blueprintue.com/render/vs0mdc-f/
