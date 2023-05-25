@@ -44,4 +44,4 @@ https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/e0c2d145-1a4d-4afa
 
 <iframe src="https://blueprintue.com/render/vs0mdc-f/" scrolling="no" allowfullscreen></iframe>
 
-[![BPUE](![image](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/b5b69dd2-f84e-4232-b862-5d3a41f37b51))] (https://blueprintue.com/render/vs0mdc-f/)
+![image](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/b5b69dd2-f84e-4232-b862-5d3a41f37b51))] (https://blueprintue.com/render/vs0mdc-f/)
