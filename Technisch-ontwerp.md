@@ -35,6 +35,10 @@ Technisch Ontwerp: Unreal Engine Water Rendering
    - Optimaliseer shaders, materialen en algoritmen om de belasting van de GPU en CPU te verminderen en een soepele framerate te behouden.
 
 Het voordeel van Unreal Engine is dat al deze functies ingebouwd zijn in het water plugin van Epic Games zelf. Het zelf creëren van realistisch water kost enorm veel tijd. Een goed voorbeel van een goede water shader is Sea of Thieves. Zij gebruiken ook Unreal Engine zelf met een custom shader die golven simuleert met behulp van de Fast Fourier Transform en Gerstner waves algoritme. Ik (Zaka) heb dit voor dit project te implementeren en het verliep niet al te lekker. De 2 algoritmes zijn heel complex en mijn kennis daarover is vrij gelimiteerd. 
+
 ![KeenUnsightlyFlyingfish-size_restricted](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/44f3040d-5933-4d0a-9e5f-bba16e7881c5)
 
-De ingebouwde water shader bereikt alle criteria die wij hierboven 
+De ingebouwde water shader voldoet aan alle criteria die ik (Zaka) heb opgezet. Daarnaast is de ingebouwde water shader heel makkelijk aanpasbaar. Het enige waarmee ik (Zaka) tegenliep was drijfvermogen werkend krijgen. Het probleem ervan is is dat Unreal Engine maar 1 ponton ondersteund. Daardoor leek het niet soepel en het zag er apart uit. Er waren enorm veel bugs en optimalisatie issues ermee omdat het op basis van physics werkt. Daarvoor heb ik een oplossing kunnen vinden met behulp van een shader. De shader gebruikt de World Position Offset van de ingebouwde golven waardoor hij omhoog en omlaag gaat.
+
+https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/e0c2d145-1a4d-4afa-a9a5-c79a499f3299
+
