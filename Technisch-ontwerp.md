@@ -50,3 +50,20 @@ De complexiteit van deze shader is vrij simpel, het is geoptimaliseerd en kan op
 
 Vanaf donker groen tot gif groen zijn shaders goed geoptimaliseert. Alles daarboven is minder performant. 
 ![image](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/e5c9b39c-8fd8-4b44-9abe-4bc38c4de24c)
+
+Technisch Ontwerp: Custom Depth Stencil
+Ik (Zaka) heb een post process shader gemaakt voor de kaarten en schepen als je erover heen hovered met jou muis. Het maakt het duidelijker voor de speler zodat hij weet dat hij erover heen gaat en kan weten wat hij kan aanklikken of slepen. De outline shader werkt op basis van een custom depth stencil. De custom depth stencil maakt het mogelijk om objecten te omzeilen omdat het op basis werkt van een Post Processing Shader. Je kan dus objecten op bepaalde lagen excluden. 
+
+[Blueprint](https://blueprintue.com/blueprint/y9_6u7wu/)
+
+
+https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/6db8fc45-88ee-44a9-a77e-2f31d044aace
+
+
+![image](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/f670eabe-25fb-4a06-a023-b9c7f5f46d04)
+
+
+De outline wordt enabled per mesh instance en per object moet het aangegeven worden wat de custom depth stencil value is. 
+
+Dit it dus hoe de custom stencil buffer gevisualiseerd wordt
+![image](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/4477ae82-de41-4c4f-86c5-124aecc29ff8)
