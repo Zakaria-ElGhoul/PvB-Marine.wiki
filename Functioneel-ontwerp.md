@@ -25,6 +25,7 @@ De game is een turn-based kaartspel waarin je de vijanden op een strategische ma
 
 **Win Condition:** De speler heeft gewonnen wanneer hij alle boten van de vijand heeft verslaan binnen de tijd. De speler verliest wanneer de tijd voorbij is of als de vijand jouw boten heeft verslagen.
 
+![schematic_overlay_devs](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/43118035/7c4e42d3-9cd9-4350-9a26-0bf9469c209f)
 
 ## Obstakels en uitdagingen
 
