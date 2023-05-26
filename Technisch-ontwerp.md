@@ -43,3 +43,10 @@ De ingebouwde water shader voldoet aan alle criteria die ik (Zaka) heb opgezet. 
 https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/e0c2d145-1a4d-4afa-a9a5-c79a499f3299
 
 ![image](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/8efec65c-d875-419a-8e07-bbf89e4c880d) https://blueprintue.com/render/vs0mdc-f/
+
+De complexiteit van deze shader is vrij simpel, het is geoptimaliseerd en kan op elke static mesh geplaatst worden omdat het een material function is.
+![image](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/d4a7c3ff-225d-4b44-94c3-25ce7f716f90)
+
+
+Vanaf donker groen tot gif groen zijn shaders goed geoptimaliseert. Alles daarboven is minder performant. 
+![image](https://github.com/Zakaria-ElGhoul/PvB-Marine/assets/55205430/e5c9b39c-8fd8-4b44-9abe-4bc38c4de24c)
