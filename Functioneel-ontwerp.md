@@ -11,8 +11,8 @@ Toekomstige marine personeel, dus jongeren die nog kijken wat ze later willen wo
 
 ## UserSkills
 
-De speler moet tactische beslissingen kunnen maken door middel van het managen van je bemanning waarmee je je kaarten kan spelen.
-Een basis begrip hebben van hoe games werken.
+De speler moet tactische beslissingen kunnen maken door middel van het managen van je resources waarmee je je kaarten kan spelen.
+Een basis begrip hebben van hoe card games werken.
 
 
 ## Gameplay
